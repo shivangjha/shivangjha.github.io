@@ -126,10 +126,10 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 </style>
 <section class="band deep" id="ai"><div class="in">
 <h2>AI engineering</h2>
-<p class="lead from">At Avo Automation I own the core AI workflows of a test automation platform. It records a user’s actions in an enterprise application, such as Salesforce or SAP, turns them into test steps, and replays them. Creating a test now takes about 15&nbsp;minutes, compared with about 2&nbsp;hours by hand.</p>
+<p class="lead from">At Avo Automation I build an AI system that records a user’s actions in an enterprise application, such as Salesforce or SAP, turns them into test steps, and replays them. I own the creation and replay of tests end to end. Creating a test now takes about 15&nbsp;minutes, compared with about 2&nbsp;hours by hand.</p>
 <ol class="stages">
 <li><b>Record</b><p>The user’s actions are captured as screenshots and UI events.</p></li>
-<li><b>Segment</b><p>Embeddings and change-point detection find where one action ends and the next begins.</p></li>
+<li><b>Segment</b><p>Embeddings and change-point detection find where one action ends and the next begins, and filter out noise before the LLM sees it.</p></li>
 <li><b>Extract</b><p>An LLM agent writes the test steps. It looks up application rules and similar past work with tool calls and RAG.</p></li>
 <li><b>Replay</b><p>A sidecar service runs the steps in a real browser, through CDP or Playwright.</p></li>
 </ol>
@@ -137,8 +137,8 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 <li><h3>Validated output</h3><p>Every draft is validated against a schema. The agent corrects its own errors for up to five rounds, supported by deterministic repair. The retrieved context roughly halved the corrections it needed.</p></li>
 <li><h3>Reliable replay</h3><div><p>To locate an element, replay tries the most deterministic method first:</p>
 <ol class="rungs"><li>Cached result</li><li>DOM and accessibility tree</li><li>OCR and image matching</li><li>Vision model, as the last resort</li></ol>
-<p>On one Salesforce test suite, this made runs five times faster and took vision-model calls from every run to zero.</p></div></li>
-<li><h3>Evaluation</h3><p>A Python harness scores prompts and models on more than 30 recorded sessions. It detects regressions, and identifies the cheapest model that meets the quality bar.</p></li>
+<p>On one Salesforce test suite, the pass rate rose from about 60% to 95%, runs became five times faster, and vision-model calls went from every run to zero.</p></div></li>
+<li><h3>Evaluation</h3><p>An LLM evaluation harness runs on more than 30 recorded sessions, tracked in Langfuse. It catches prompt regressions and picks the cheapest model that meets the quality bar.</p></li>
 <li><h3>Backend and privacy</h3><p>A multi-tenant Rust service orchestrates the workflows. Typed values are encrypted on arrival, and the model sees only opaque tokens.</p></li>
 </ul></div></section>
 
@@ -186,7 +186,7 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
 </style>
 <section class="band" id="career"><div class="in">
 <h2>Career</h2>
-<ul class="line"><li><b>Avo Automation</b><span>Senior Product Engineer, AI platform</span><span>2026 to present</span></li>
+<ul class="line"><li><b>Avo Automation</b><span>Senior Product Engineer, AI platform. Lead Architecture Steward</span><span>2026 to present</span></li>
 <li><b>Traydstream</b><span>Senior Software Engineer</span><span>2023 to 2026</span></li>
 <li><b>Gain Credit</b><span>Senior Software Engineer II, promoted twice</span><span>2018 to 2023</span></li>
 <li><b>Cognizant</b><span>Associate, Projects</span><span>2015 to 2018</span></li></ul>
