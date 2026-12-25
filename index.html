@@ -94,7 +94,7 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 .how p{color:var(--soft);max-width:38em}
 .deep .from,.deep .how p{color:var(--on-soft)}.deep .how,.deep .how li{border-color:#ffffff2e}
 /* The diagram runs down on a phone, and across on wider screens */
-.flow{display:grid;justify-items:stretch;margin-top:40px}
+.flow{display:grid;justify-items:stretch;margin:22px 0 12px;grid-column:1/-1}
 .box{border:1.5px solid var(--ink);border-radius:8px;padding:16px 18px}
 .box b{display:block;font-weight:650;margin-bottom:4px}.box p{color:var(--soft);line-height:1.5}
 .core{background:var(--ink);color:var(--bg)}.core p{color:inherit;opacity:.8}
@@ -125,7 +125,9 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 
 <section class="band" id="backend"><div class="in">
 <h2>Backend architecture</h2>
-<p class="lead from">At Traydstream I designed and built a compliance engine from scratch. It gives multiple trade compliance workflows a single entry point to more than 20 data providers, and runs in about 30 client environments, including tier-1 global banks.</p>
+<p class="lead from">At Traydstream I designed and built three backend systems.</p>
+<ul class="how">
+<li><h3>Compliance engine</h3><p>A single entry point to more than 20 data providers for multiple trade compliance workflows, running in about 30 client environments, including tier-1 global banks. Each provider is added by configuration, with no change to the core, which reduced integration from weeks to days. Results from one provider can be reused or aggregated by others.</p>
 <div class="flow" role="group" aria-label="How the compliance engine is built">
 <div class="box"><b>Clients</b><p>Web application</p><p>Client systems, machine to machine</p></div>
 <div class="wire" aria-hidden="true"></div>
@@ -137,11 +139,9 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 <div class="wire" aria-hidden="true"></div>
 <div class="box"><b>20+ data providers</b><p>Sanctions and AML</p><p>Vessel risk</p><p>Pricing</p><p>Dual-use goods</p></div>
 </div>
-<ul class="how">
-<li><h3>Configuration over code</h3><p>A new provider is defined entirely in configuration, with no change to the core. This reduced the integration effort from weeks to days.</p></li>
-<li><h3>Provider dependencies</h3><p>Results from one provider can be reused or aggregated by others, for both user-driven and machine-to-machine requests.</p></li>
-<li><h3>Event-driven notifications</h3><p>A Kafka service sends transaction status updates to client systems in real time, with retries and idempotent delivery. Production issues with notifications fell by about 60%.</p></li>
-<li><h3>Data replication</h3><p>A service based on MongoDB change streams replaced batch pipelines into client analytics systems, and improved data latency by about 70%. It handles collections of up to about 20 million records.</p></li>
+</li>
+<li><h3>Notification service</h3><p>Sends transaction status updates to client systems in real time over Kafka, with retries and idempotent delivery. Production issues with notifications fell by about 60%.</p></li>
+<li><h3>Data replication service</h3><p>Mirrors operational data into client analytics systems with MongoDB change streams, in place of batch pipelines. Data latency improved by about 70%, with collections of up to about 20 million records.</p></li>
 </ul></div></section>
 
 <style>
