@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shivang Kumar</title>
+<meta name="description" content="Shivang Kumar, senior AI engineer in Bangalore. LLM agents, RAG and the distributed backend systems that keep them reliable.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b3a66'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="top first" aria-label="Main"><b>Shivang Kumar</b><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+
+<main>
+<style>
+@media(max-width:560px){.first{justify-content:space-between;gap:4px 14px}.first b{display:none}}
+.hero{padding:clamp(28px,5vw,64px) max(5vw,20px) clamp(36px,5vw,64px)}
+.hero .in{display:grid;gap:22px}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:end}}
+</style>
+<header class="hero"><div class="in">
+<h1>Shivang Kumar</h1>
+<div>
+<p class="lead">Senior AI engineer in Bangalore. For 12 years I have built backend systems for fintech and enterprise software. Now I build LLM agents, and the parts around them that make them reliable.</p>
+<p class="row" style="margin-top:22px"><a class="btn" href="Shivang-Kumar-Resume.pdf" download>Download resume</a><a class="btn quiet" href="mailto:shivangkumarjha@hotmail.com">Email me</a></p>
+</div>
+</div></header>
+
+<style>
+.plate{display:grid;gap:34px}
+.plate h2{max-width:17em}
+.plate .say{color:var(--on-soft);max-width:44em;margin-top:14px}
+.fig{display:grid;gap:26px}
+@media(min-width:900px){.fig{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}}
+.screen{background:#f4f6f9;color:#10131a;border-radius:10px;overflow:hidden;box-shadow:0 26px 50px -22px #0008}
+.bar{display:flex;gap:7px;padding:11px 14px;background:#dfe5ec}.bar i{width:10px;height:10px;border-radius:50%;background:#aab5c3}
+.form{padding:22px clamp(16px,3vw,26px) 24px;display:grid;gap:13px}
+.form p{font-weight:650;font-size:1.05rem}
+.fld{height:40px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #c6cfda;display:flex;align-items:center;padding:0 12px;color:#4b5363;font-size:.95rem}
+.acts{display:flex;gap:10px;align-items:center;margin-top:4px;min-height:58px}
+.fake{padding:10px 18px;border-radius:4px;box-shadow:inset 0 0 0 1px #c6cfda;font-size:.95rem;font-weight:600}
+.target{position:relative;padding:10px 20px;border-radius:4px;background:#0b4f8a;color:#fff;font-weight:600;font-size:.95rem;transition:border-radius .2s,background .2s}
+.target.look{background:#e6eef7;color:#0b4f8a;border-radius:99px}
+.target::after{content:"";position:absolute;inset:-7px;border:2.5px solid #c1121f;border-radius:8px}.target.look::after{border-radius:99px}
+.ways{display:grid;gap:2px}
+.ways li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:5px;color:var(--on-soft)}
+.ways b{font-weight:600;color:#fff}.ways span{font-size:.95rem}
+.ways li>i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px #7fa6cb;justify-self:center}
+.ways .no b{color:var(--on-soft);text-decoration:line-through;text-decoration-thickness:1px}
+.ways .no>i{box-shadow:none;background:linear-gradient(45deg,#0000 42%,#7fa6cb 42% 58%,#0000 58%),linear-gradient(-45deg,#0000 42%,#7fa6cb 42% 58%,#0000 58%)}
+.ways .yes{background:#fff;color:#334}.ways .yes b{color:#10131a}.ways .yes>i{background:#c1121f;box-shadow:none}
+.tog{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.tog button{min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid #7fa6cb;background:none;color:#fff;font:500 1rem var(--text);cursor:pointer}
+.tog button[aria-pressed=true]{background:#fff;color:#0b3a66;border-color:#fff;font-weight:650}
+.tog button:focus-visible{outline-color:#fff}
+.out{min-height:6.4em;font-size:1.05rem;margin-top:26px}
+@media(max-width:899px){.fig>div{display:contents}.fig .out{order:3;margin-top:0}}
+</style>
+<section class="band deep" aria-labelledby="fig"><div class="in plate">
+<div><h2 id="fig">How a test finds the same button after the app has changed</h2>
+<p class="say">A recorded test breaks when a button gets a new ID or a new name. I designed replay to try five ways of finding it, starting with the most predictable. The AI model is the last resort, and its answer is saved for the next run. Change the app and see which way works.</p></div>
+<div class="fig">
+<div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="form"><p>New customer</p><div class="fld">Asha Traders</div><div class="fld">Bengaluru</div><div class="acts"><span class="target" id="target">Save</span><span class="fake">Cancel</span></div></div></div>
+<p class="out" id="out" aria-live="polite"></p>
+</div>
+<div>
+<ol class="ways" id="ways"></ol>
+<p id="q" style="margin-top:20px;font-weight:600">What changed since the recording?</p>
+<div class="tog" role="group" aria-labelledby="q">
+<button id="c-id" aria-pressed="true">New ID</button><button id="c-acc" aria-pressed="false">No accessibility info</button><button id="c-name" aria-pressed="false">Renamed</button><button id="c-look" aria-pressed="false">New look</button></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.job{display:grid;gap:14px 56px;padding:clamp(30px,4vw,48px) 0;border-top:1px solid var(--line)}
+@media(min-width:900px){.job{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}}
+.job:first-of-type{margin-top:36px}
+.job .when{color:var(--soft)}
+.job li{padding-left:20px;position:relative;margin-top:11px;max-width:44em}.job li:first-child{margin-top:0}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--soft)}
+.ba{display:grid;gap:16px;margin:0 0 26px}
+.ba dt{font-weight:600;margin-bottom:6px}
+.ba dd{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;align-items:center;font-size:1rem;margin-top:4px}
+.ba div>dd span:last-child{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.ba u{display:block;height:14px;background:light-dark(#c3ccd8,#3a4557);border-radius:2px;min-width:4px}.ba .now u{background:var(--mark)}.ba .now{font-weight:650}
+</style>
+<section class="band" id="work"><div class="in">
+<h2>Work</h2>
+<article class="job"><div><h3>Avo Automation</h3><p>Senior Product Engineer, AI platform</p><p class="when">Mar 2026 to now</p></div>
+<div><dl class="ba" id="ba"></dl>
+<ul><li>Own both AI workflows of a test automation platform from end to end: turning a recording into a test plan, and replaying it.</li>
+<li>Designed the first as a tool-calling agent with RAG over pgvector, checked output and up to five rounds of self-correction.</li>
+<li>Built an evaluation set of 30+ recorded sessions, which catches prompt regressions and picks the cheapest model that is good enough.</li>
+<li>Built the multi-tenant backend in Rust, where typed values are encrypted on arrival and the model sees only tokens.</li>
+<li>Chosen as Lead Architecture Steward for standards across teams.</li></ul></div></article>
+<article class="job"><div><h3>Traydstream</h3><p>Senior Software Engineer</p><p class="when">Oct 2023 to Feb 2026</p></div>
+<ul><li>Built a compliance engine from scratch in FastAPI and MongoDB. It runs in about 30 client environments, including tier-1 global banks.</li>
+<li>Made it configuration-driven, so a new data provider needs no core code. Connected 20+ providers, each in days instead of weeks.</li>
+<li>Built a Kafka notification service that cut related production issues by about 60%.</li>
+<li>Replaced batch pipelines with near-real-time MongoDB replication, for collections of up to 20 million records.</li></ul></article>
+<article class="job"><div><h3>Gain Credit</h3><p>Senior Software Engineer II, promoted twice</p><p class="when">May 2018 to Oct 2023</p></div>
+<ul><li>Led the move of several backend services to AWS ECS and Fargate, which cut infrastructure costs by about 30%.</li>
+<li>Designed auto-scaling for Celery workers.</li>
+<li>Built PCI DSS-compliant card workflows, fraud detection and PSD2 features in Django.</li></ul></article>
+<article class="job"><div><h3>Cognizant</h3><p>Associate, Projects</p><p class="when">Jan 2015 to May 2018</p></div>
+<ul><li>Backend modules of a payroll system for a large bank, from design documents to migration.</li></ul></article>
+</div></section>
+
+<style>
+#projects{background:light-dark(#eef3f8,#121a26)}
+.proj{display:grid;gap:30px 64px;margin-top:36px;align-items:center}
+@media(min-width:900px){.proj{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.proj h3{font:600 clamp(1.6rem,3.4vw,2.2rem)/1.1 var(--display);margin-bottom:12px}
+.proj p+p{margin-top:12px}
+.crop{height:clamp(300px,44vw,440px);overflow:hidden;background:#143d33;border-radius:8px;display:flex;gap:18px;justify-content:center;padding:34px 24px 0}
+.crop img{width:min(72%,270px);align-self:flex-start;border-radius:16px 16px 0 0}
+.second{margin-top:clamp(52px,7vw,96px)}.pipe{height:clamp(240px,34vw,360px);background:#1a5c5d;border-radius:8px;overflow:hidden}.pipe svg{width:100%;height:100%;display:block}.pipe path{fill:none;stroke:#9fffe5;stroke-width:5}.pipe circle{fill:#9fffe5}
+@media(min-width:900px){.second{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+@media(max-width:899px){.second .pipe{order:2}}
+</style>
+<section class="band" id="projects"><div class="in">
+<h2>Personal projects</h2>
+<article class="proj"><div><h3>TagMyPay</h3>
+<p>An AI-powered budget tracker for Android, made for UPI. An on-device NLP model categorises expenses as you type and adapts to your corrections. The app shows what is left in a budget before you pay.</p>
+<p>OCR tuned for receipts reads bills and splits them by item. NLP, OCR and machine learning all run on the phone, in an app of 5 MB without internet permission.</p>
+<p class="row" style="margin-top:22px"><a class="btn" href="tagmypay/index.html">See TagMyPay</a></p></div>
+<div class="crop"><img src="tagmypay/img/start.webp" width="640" height="1308" alt="TagMyPay home screen: money spent this month, buttons to pay, and budgets"></div></article>
+<article class="proj second"><div class="pipe" aria-hidden="true"><svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMid slice" id="pipe"></svg></div><div><h3>uniFlow</h3>
+<p>An API gateway that puts many outside services behind one endpoint. Each has its own login, field names and answers, and uniFlow evens them out.</p>
+<p>Adding a service means writing a configuration, not code. The API documentation, the checks and the saved answers all follow from it.</p>
+<p class="row" style="margin-top:22px"><a class="btn" href="uniflow/index.html">See how it works</a></p></div></article>
+</div></section>
+
+<style>
+.sk{display:grid;gap:26px 56px;margin-top:32px}
+@media(min-width:760px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sk p{margin-top:6px;color:var(--soft)}
+</style>
+<section class="band" id="skills"><div class="in">
+<h2>Skills</h2>
+<div class="sk">
+<div><h3>AI systems</h3><p>LLM agents and tool calling, RAG, pgvector, vision-language models, structured output, evaluation with golden datasets, PII guardrails, cost and latency, Langfuse, OpenRouter, OCR and image matching</p></div>
+<div><h3>Backend</h3><p>Python, Rust, FastAPI, Django, Flask, Celery, Kafka, microservices, REST, OAuth2 and JWT</p></div>
+<div><h3>Data</h3><p>PostgreSQL, MongoDB, MySQL, Redis, change data capture</p></div>
+<div><h3>Cloud</h3><p>AWS (ECS, Fargate, S3), Azure, Kubernetes, Docker, CI/CD</p></div>
+</div>
+<p class="soft" style="margin-top:34px">B.E. in Electrical Engineering, University of Burdwan, 2014</p>
+</div></section>
+
+<style>
+#contact .in{display:grid;gap:26px}
+.big{font:600 clamp(1.15rem,4.4vw,2.3rem)/1.2 var(--display);overflow-wrap:anywhere}
+</style>
+<section class="band deep" id="contact"><div class="in">
+<h2>Contact</h2>
+<p><a class="big" href="mailto:shivangkumarjha@hotmail.com">shivangkumarjha@hotmail.com</a></p>
+<p class="row" style="gap:12px 26px"><a href="https://www.linkedin.com/in/shivangkrjha">LinkedIn</a><a href="https://github.com/shivangjha">GitHub</a><a href="Shivang-Kumar-Resume.pdf" download>Resume (PDF)</a></p>
+</div></section>
+</main>
+<footer>Shivang Kumar, Bangalore</footer>
+<script>
+{
+  const el = id => document.getElementById(id);
+  // In the order they are tried. Each says when it still works.
+  const ways = [
+    ['Stable ID', 'the same ID as in the recording', s => !s.id],
+    ['Accessibility name', 'what a screen reader would say', s => !s.acc && !s.name],
+    ['Text on screen', 'read with OCR', s => !s.name],
+    ['Picture of the button', 'matched with the saved image', s => !s.look],
+    ['Vision model', 'asked once, then its answer is saved', () => true]];
+  const state = { id: true, acc: false, name: false, look: false };
+  const draw = () => {
+    const hit = ways.findIndex(w => w[2](state));
+    el('ways').innerHTML = ways.map((w, i) =>
+      `<li class="${i < hit ? 'no' : i === hit ? 'yes' : ''}"><i></i><div><b>${w[0]}</b><br><span>${w[1]}</span></div><span>${i < hit ? 'no match' : i === hit ? 'found it' : ''}</span></li>`).join('');
+    el('target').textContent = state.name ? 'Create' : 'Save';
+    el('target').className = 'target' + (state.look ? ' look' : '');
+    el('out').textContent = hit === 4 ? 'Nothing recorded matches any more, so the vision model looks at the screen. The result is checked and saved, and the next run doesn’t need the model.'
+      : hit === 0 ? 'The ID still matches. The step runs at once, the same way every time.'
+      : `Found by ${['', 'its accessibility name', 'the text on the screen', 'its picture'][hit]}. No AI model was needed.`;
+  };
+  for (const k of Object.keys(state)) el('c-' + k).addEventListener('click', e => {
+    state[k] = !state[k];
+    e.currentTarget.setAttribute('aria-pressed', state[k]);
+    draw();
+  });
+  draw();
+
+  el('pipe').innerHTML = [40, 90, 140, 190, 240, 290, 340].map(y => `<circle cx="60" cy="${y}" r="9"/><path d="M60 ${y} H120 C250 ${y} 220 190 350 190 H540"/>`).join('');
+
+  const bars = [
+    ['Writing one test', '2 hours', 100, '15 minutes', 12.5],
+    ['Replaying a 20-step Salesforce suite', '10 minutes', 100, 'under 2 minutes', 20],
+    ['Pass rate of that suite', '60%', 60, '95%', 95]];
+  el('ba').innerHTML = bars.map(b => `<div><dt>${b[0]}</dt><dd><span>Before</span><span><u style="width:${b[2] * .6}%"></u>${b[1]}</span></dd><dd class="now"><span>Now</span><span><u style="width:${b[4] * .6}%"></u>${b[3]}</span></dd></div>`).join('');
+}
+</script>
+</body>
+</html>

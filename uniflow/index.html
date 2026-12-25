@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>uniFlow</title>
+<meta name="description" content="uniFlow is an API gateway by Shivang Kumar that talks to many outside services through one endpoint. A new service is a configuration, not new code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c6364'/%3E%3Cpath d='M5 9h7l5 7h10M5 16h12M5 23h7l5-7' fill='none' stroke='%239fffe5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* uniFlow's own teal and mint */
+:root{--deep:light-dark(#1a5c5d,#103f40);--on-soft:#c4e6e1;--link:light-dark(#1d6d6e,#8fe3d3);--mint:#9fffe5}
+h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
+</style>
+</head>
+<body>
+<style>
+@media(max-width:560px){.hero .top a[href="#how"]{display:none}}
+.hero .in{padding:clamp(24px,5vw,72px) max(5vw,20px) clamp(20px,3vw,40px);max-width:1300px}
+.hero h1{max-width:13em;font-size:clamp(2.4rem,6.4vw,4.6rem)}
+.hero .lead{margin-top:20px;color:var(--on-soft)}
+.btn.mint{background:var(--mint);color:#0d3132}.btn.mint:hover{background:#c5fff1;color:#0d3132}
+.flow{display:block;width:100%;height:clamp(150px,20vw,250px)}
+.flow path{fill:none;stroke:var(--mint);stroke-width:3;vector-effect:non-scaling-stroke;opacity:.85}
+</style>
+<header class="hero deep">
+<nav class="top" aria-label="Main"><b><a href="../index.html">Shivang Kumar</a></b><a href="#how">How it works</a><a href="https://uniflow-iwwu.onrender.com/guide/overview">Documentation</a></nav>
+<div class="in"><h1>One API in front of all the others</h1>
+<p class="lead">Every outside service has its own login, its own field names and its own answers. uniFlow puts them behind a single endpoint. Adding a service means filling in a configuration, not writing code.</p>
+<p class="row" style="margin-top:28px"><a class="btn mint" href="https://uniflow-iwwu.onrender.com/guide/overview">Read the documentation</a><a class="btn quiet" href="#how">See how it works</a></p></div>
+<svg class="flow" viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true" id="flow"></svg>
+</header>
+
+<main>
+<style>
+.try{display:grid;gap:22px;margin-top:30px}
+.pick{display:flex;flex-wrap:wrap;gap:9px}
+.pick button{min-height:46px;padding:0 18px;border-radius:4px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 1rem var(--text);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:650}
+.trio{display:grid;gap:18px}
+@media(min-width:900px){.trio{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr);align-items:stretch}}
+.box{border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column}
+.box.mid{background:light-dark(#e3f6f2,#123331);border-color:transparent}
+.box h3{margin-bottom:4px}.box>p{font-size:.95rem;color:var(--soft);margin-bottom:14px}
+pre{margin:auto 0 0;font:.86rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;padding-bottom:4px}
+pre mark{background:light-dark(#9fffe5,#1f6f63);color:inherit;border-radius:3px;padding:1px 3px}
+.box pre{margin-top:0}
+</style>
+<section class="band" id="how"><div class="in">
+<h2>The request stays the same. The configuration does the rest.</h2>
+<p class="lead soft" style="margin-top:16px">Pick a service. These three are made up, but each signs in the way real ones do.</p>
+<div class="try">
+<div class="pick" role="group" aria-label="Service"><button id="p-0" aria-pressed="true">Shipping rates</button><button id="p-1" aria-pressed="false">Address check</button><button id="p-2" aria-pressed="false">Currency rates</button></div>
+<div class="trio">
+<div class="box"><h3>What the client sends</h3><p>Always to <code>POST /api</code></p><pre id="req"></pre></div>
+<div class="box mid"><h3>What the configuration says</h3><p id="cfgt"></p><pre id="cfg"></pre></div>
+<div class="box"><h3>What the service receives</h3><p id="outt" aria-live="polite"></p><pre id="out"></pre></div>
+</div></div>
+</div></section>
+
+<style>
+.make{display:grid;gap:44px 80px;align-items:center}
+@media(min-width:900px){.make{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.make .lead{color:var(--on-soft);margin-top:18px}
+.make ul{margin-top:26px;display:grid;gap:12px;max-width:36em}.make li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.make li::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--mint);margin-top:.62em}
+.make img{width:min(100%,400px);margin:auto;border-radius:10px;box-shadow:0 30px 60px -28px #000a}
+</style>
+<section class="band deep"><div class="in make">
+<div><h2>A new service, live without a restart</h2>
+<p class="lead">Configurations are made in the browser, on uniFlow’s own admin page.</p>
+<ul><li><span>Every variable has its real name and a line that says what it is.</span></li>
+<li><span>A test call shows the real answer, and you tick the fields to keep.</span></li>
+<li><span>Mistakes are shown at the field they belong to, before anything is published.</span></li>
+<li><span>Publishing puts it live at once, and into the API documentation too.</span></li></ul></div>
+<img src="img/admin.webp" width="800" height="1270" loading="lazy" alt="The admin form: authenticationMethod is ApiKey, sent in the header X-API-Key, and the key is chosen from the saved secrets">
+</div></section>
+
+<style>
+.why{display:grid;gap:0;margin-top:30px}
+.why div{display:grid;gap:6px 56px;border-top:1px solid var(--line);padding:22px 0}
+@media(min-width:900px){.why div{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}}
+.why dt{font-weight:650;font-size:1.2rem;line-height:1.3}
+.why dd{max-width:42em}
+</style>
+<section class="band" id="why"><div class="in">
+<h2>What it takes care of</h2>
+<dl class="why">
+<div><dt>Signing in</dt><dd>API key, name and password, bearer token, OAuth with Base64, HMAC signature, or nothing at all. Tokens are shared until they expire.</dd></div>
+<div><dt>Secrets</dt><dd>Passwords are encrypted in the database, and never shown again. A configuration only holds their names.</dd></div>
+<div><dt>Asking once</dt><dd>The fields that matter identify an item. If the same question comes again, the saved answer is returned and nobody is called.</dd></div>
+<div><dt>One shape for all answers</dt><dd>Fields are mapped in both directions, nested lists included. A JSON Schema checks every answer, and is also what Swagger shows.</dd></div>
+<div><dt>Services that build on each other</dt><dd>One can take its input from another’s saved answer. A parent returns the answers of all its children as one tree.</dd></div>
+<div><dt>Failures</dt><dd>One failed item doesn’t stop the others. Each says what went wrong and what the service answered.</dd></div>
+</dl></div></section>
+
+<section class="band" style="background:light-dark(#e3f6f2,#0f2625)"><div class="in">
+<h2>Read more</h2>
+<p class="lead" style="margin-top:16px">The documentation has a tutorial with two example services, every field of a configuration, and the mapping explained with pictures.</p>
+<p class="row" style="margin-top:24px"><a class="btn" href="https://uniflow-iwwu.onrender.com/guide/overview">Read the documentation</a><a class="btn quiet" href="mailto:shivangkumarjha@hotmail.com?subject=uniFlow">Ask about uniFlow</a></p>
+<p class="soft" style="margin-top:22px;max-width:46em">Built with Python, FastAPI, MongoDB and Docker. The code is private, and I’m happy to walk you through it.</p>
+</div></section>
+</main>
+<footer>Made by <a href="../index.html">Shivang Kumar</a>.</footer>
+<script>
+{
+  const el = id => document.getElementById(id);
+  // Many lines come in on the left and leave as one
+  el('flow').innerHTML = Array.from({ length: 9 }, (_, i) => {
+    const y = 14 + i * 27.7;
+    return `<path d="M0 ${y} H${300 - Math.abs(4 - i) * 34} C${620 - Math.abs(4 - i) * 20} ${y} ${560} 125 820 125 H1200"/>`;
+  }).join('');
+
+  // [name, what the client sends, about the sign-in, configuration, what goes out]. ‹ › marks the part to look at.
+  const services = [
+    ['shipping_rates', '"weight": 2.5,\n    "to": "Pune"', 'Bearer token, kept until it expires',
+      '"authenticationMethod":\n  ‹"BearerToken"›,\n"cacheConfig": { "enabled": true },\n"json": {\n  "kg": ‹"{weight}"›,\n  "city": ‹"{to}"›\n}',
+      'POST with a token it already had', 'Authorization: ‹Bearer eyJhb…›\n\n{\n  "kg": ‹2.5›,\n  "city": ‹"Pune"›\n}'],
+    ['address_check', '"line": "MG Road 12",\n    "pin": "560001"', 'A fixed key, saved as a secret',
+      '"authenticationMethod":\n  ‹"ApiKey"›,\n"header": "X-API-Key",\n"value": ‹"SECRET[ADDRESS_KEY]"›\n\n"params": {\n  "address": ‹"{line}"›,\n  "postcode": ‹"{pin}"›\n}',
+      'GET with the key in a header', 'X-API-Key: ‹k7Qe2…›\n\n?address=‹MG Road 12›\n&postcode=‹560001›'],
+    ['currency_rates', '"from": "INR",\n    "to": "EUR"', 'Each request is signed',
+      '"authenticationMethod":\n  ‹"HMAC"›,\n"client_secret":\n  ‹"SECRET[RATES_SECRET]"›,\n"data": {\n  "base": ‹"{from}"›,\n  "quote": ‹"{to}"›\n}',
+      'POST with a signature over date and body', 'Date: Fri, 25 Dec 2026 …\nAuthorization: ‹Signature keyId=…,\n  algorithm="hmac-sha256"›\n\n{\n  "base": ‹"INR"›,\n  "quote": ‹"EUR"›\n}']];
+  const code = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/‹/g, '<mark>').replace(/›/g, '</mark>');
+  const show = n => {
+    const [name, fields, about, cfg, sent, out] = services[n];
+    el('req').innerHTML = code(`{\n  "provider": ‹"${name}"›,\n  "transaction_payload": [{\n    ${fields}\n  }]\n}`);
+    el('cfgt').textContent = about; el('cfg').innerHTML = code(cfg);
+    el('outt').textContent = sent; el('out').innerHTML = code(out);
+    services.forEach((_, i) => el('p-' + i).setAttribute('aria-pressed', i === n));
+  };
+  services.forEach((_, i) => el('p-' + i).addEventListener('click', () => show(i)));
+  show(0);
+}
+</script>
+</body>
+</html>

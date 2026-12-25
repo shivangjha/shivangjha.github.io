@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TagMyPay: AI-powered budget tracker for UPI</title>
+<meta name="description" content="TagMyPay is a free AI-powered budget tracker for Android, made for UPI. On-device NLP, OCR and machine learning categorise expenses and split bills, and show what is left before you pay.">
+<meta property="og:title" content="TagMyPay: see what’s left before you pay">
+<meta property="og:description" content="A free AI-powered budget tracker for Android. On-device NLP, OCR and machine learning, in 5 MB.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* The app's own colours take over here */
+:root{--deep:light-dark(#143d33,#0f2f27);--on-soft:#c3dbd3;--link:light-dark(#17705a,#7fd1ba);--mark:#f5b301;--tint:light-dark(#e6efeb,#14211d);
+--spent:light-dark(#17705a,#4fb798);--now:#f5b301;--over:light-dark(#b3341f,#f0745c);--took:#4a76c4;--track:light-dark(#d5dfda,#33443e)}
+h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
+.lead{color:var(--soft)}
+.btn.go{background:#f5b301;color:#14201c}.btn.go:hover{background:#ffc936;color:#14201c}
+.phone{border-radius:22px;border:1px solid light-dark(#c9d6d0,#33443e);background:#f2f4f3}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .top a{color:#fff}.hero .top b a{display:flex;gap:10px;align-items:center}.hero .top img{width:30px;height:30px}
+.hero .in{display:grid;gap:44px 64px;padding:clamp(28px,5vw,72px) max(5vw,20px) clamp(48px,7vw,96px);max-width:1300px}
+.hero h1{font-size:clamp(2.7rem,7.4vw,5.2rem)}
+.hero .lead{color:var(--on-soft);margin:20px 0 28px}
+.hero small{display:block;margin-top:16px;font-size:1rem;color:var(--on-soft)}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+@media(max-width:560px){.hero .top{gap:0 18px}.hero .top a[href="#ai"]{display:none}}
+
+/* A working piece of the app */
+.pay{background:light-dark(#f7f9f8,#17211e);color:var(--ink);border-radius:18px;padding:22px clamp(18px,3vw,28px) 24px;box-shadow:0 30px 60px -28px #000a}
+.pay h2{font-size:1.25rem;letter-spacing:-.01em}
+.pay .amount{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
+.pay output{font-size:2.5rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pay input{width:100%;height:34px;margin:4px 0 14px;accent-color:light-dark(#17705a,#4fb798);cursor:pointer}
+.cat{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:10px}
+.cat p{display:flex;justify-content:space-between;gap:12px}.cat b{font-weight:650}.cat .bad{color:var(--over);font-weight:650}
+.cat small{display:block;margin-top:7px;color:var(--soft);font-size:.96rem;min-height:1.5em}
+.meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--track);margin-top:9px}
+.meter i{flex:0 0 auto;width:0;transition:width .16s}
+.m-spent{background:var(--spent)}.m-now{background:var(--now)}.m-over{background:var(--over)}.m-took{background:var(--took)}
+.m-gave{background:repeating-linear-gradient(135deg,var(--soft) 0 2px,transparent 2px 6px)}
+.pay .choose{display:grid;gap:8px;margin-top:14px;min-height:164px;align-content:start}
+.choose button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:600 1rem var(--text);cursor:pointer;padding:0 16px;text-align:left}
+.choose button:hover{border-color:currentColor}.choose button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.choose .one{background:#f5b301;border-color:#f5b301;color:#14201c;text-align:center}
+.pay .after{color:var(--soft);font-size:.98rem;margin-top:12px;min-height:3.1em}
+</style>
+<header class="hero">
+<nav class="top" aria-label="Main"><b><a href="#top"><img src="icon.svg" alt="">TagMyPay</a></b><a href="#ai">What it does</a><a href="#privacy">Privacy</a><a href="#install">Install</a></nav>
+<div class="in" id="top">
+<div><h1>See what’s left before you pay</h1>
+<p class="lead">TagMyPay is an AI-powered budget tracker for Android, made for UPI. It uses on-device NLP, OCR and machine learning to categorise expenses and split bills, in an app of 5 MB.</p>
+<p class="row"><a class="btn go" href="https://github.com/shivangjha/tagmypay/raw/main/TagMyPay.apk">Download the APK</a><a class="btn quiet" href="#ai">See what it does</a></p>
+<small>Free, for Android 8 or later. No account, no ads.</small></div>
+
+<section class="pay" aria-labelledby="try">
+<h2 id="try">Try it: dinner with friends</h2>
+<div class="amount"><label for="amt">Amount</label><output for="amt" id="show"></output></div>
+<input type="range" id="amt" min="100" max="1500" step="20" value="900">
+<div class="cat"><p><b>Eating out</b><span id="say"></span></p><div class="meter" id="food"></div><small id="note" aria-live="polite"></small></div>
+<div class="cat"><p><b>Trips</b><span id="tsay"></span></p><div class="meter" id="trip"></div></div>
+<div class="choose" id="choose"></div>
+<p class="after" id="after" aria-live="polite"></p>
+</section>
+</div></header>
+
+<main>
+<style>
+.lead{text-wrap:pretty}
+.duo{display:grid;gap:40px 80px;align-items:center}
+@media(min-width:860px){.duo{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.duo.flip>:first-child{order:2}}
+.duo .lead{margin-top:18px}
+.duo .phone{width:min(100%,330px);margin:auto}
+@media(max-width:859px){.duo .phone{height:auto;max-height:480px;object-fit:cover;object-position:top}}
+.tint{background:var(--tint)}
+.facts{display:grid;gap:18px;margin-top:28px;max-width:34em}.facts b{display:block;font-weight:650;font-size:1.13rem}.facts span{color:var(--soft)}
+.guess{border:1px solid var(--line);border-radius:18px;padding:24px clamp(18px,3vw,30px) 26px}
+.guess>p:first-child{font-weight:650}
+.typed{display:flex;align-items:center;min-height:58px;margin-top:12px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;font-size:1.25rem}
+.typed::after{content:"";width:2px;height:1.2em;margin-left:2px;background:var(--link)}
+.answer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;min-height:44px}
+.answer strong{background:var(--deep);color:#fff;border-radius:22px;padding:8px 20px;font-weight:650}
+.try{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.try p{flex-basis:100%;color:var(--soft)}
+.try button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 1rem var(--text);cursor:pointer}
+.try button:hover{border-color:currentColor}.try button[aria-pressed=true]{border-color:var(--link);color:var(--link);font-weight:650}
+</style>
+<section class="band" id="ai"><div class="in duo">
+<div><h2>Expenses categorised as you type</h2>
+<p class="lead">An NLP model reads what you bought and suggests the category. It copes with spelling mistakes and with words it hasn’t seen before.</p>
+<ul class="facts"><li><b>Adapts to you</b><span>A second model learns from your own payments. Two corrections are enough to change a suggestion, or one for a category you made.</span></li>
+<li><b>No cloud API</b><span>Both models run on the phone, so suggestions appear while you type and work offline.</span></li></ul></div>
+<section class="guess" aria-label="Try the suggestions"><p>What did you buy?</p><div class="typed" id="typed"></div><div class="answer" aria-live="polite"><span>This goes to</span><strong id="cat"></strong></div>
+<div class="try" id="tries"><p>These are the app’s real answers. Try one:</p></div></section>
+</div></section>
+
+<section class="band tint"><div class="in duo flip">
+<div><h2>Bills read and split by item</h2>
+<p class="lead">OCR tuned for receipts reads a photo of the bill, and PDFs are read directly. TagMyPay finds the items and their prices, and suggests a category for each.</p>
+<ul class="facts"><li><b>One payment, several budgets</b><span>On a supermarket bill, the bedsheet counts in Home and the onions in Groceries.</span></li>
+<li><b>You confirm it</b><span>The result is a draft that you can check and change before saving.</span></li></ul></div>
+<img class="phone" src="img/bill.webp" width="640" height="1308" loading="lazy" alt="Six items read from a bill, each with its price and category">
+</div></section>
+
+<style>
+.pairs{display:grid;gap:48px 80px}@media(min-width:860px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pairs .lead{margin-top:18px}
+</style>
+<section class="band"><div class="in pairs">
+<div><h2>A budget check before the payment</h2>
+<p class="lead">Most trackers record a payment afterwards. Here you start it in TagMyPay, see what it does to the budget, and finish it in your own UPI app. If it goes over, pay anyway, take it from next month, or let another category cover it.</p></div>
+<div><h2>Reports month by month</h2>
+<p class="lead">Each month is compared with its budgets, for UPI, cards, cash and shopping apps together. The report shows which payment crossed a budget, and which category covered it.</p></div>
+</div></section>
+
+<style>
+.more{display:grid;gap:26px 48px;margin-top:34px}
+@media(min-width:680px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1040px){.more{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.more dt{font-weight:650;font-size:1.13rem}.more dd{color:var(--soft);margin-top:4px}
+</style>
+<section class="band tint"><div class="in"><h2>Also in it</h2>
+<dl class="more">
+<div><dt>Refunds</dt><dd>Full or partial, for a whole payment or one item of it.</dd></div>
+<div><dt>Your month</dt><dd>Begin it on salary day, or any day up to the 28th.</dd></div>
+<div><dt>Search</dt><dd>Find any payment, person or single item on a bill.</dd></div>
+<div><dt>App lock</dt><dd>With your phone’s fingerprint, face or PIN.</dd></div>
+<div><dt>Backup and export</dt><dd>One file to restore everything, and a spreadsheet for your own sums.</dd></div>
+<div><dt>Reminders</dt><dd>A nudge to save the amount after shopping in another app.</dd></div>
+</dl></div></section>
+
+<style>
+.priv{display:grid;gap:40px 80px}
+@media(min-width:900px){.priv{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
+.priv .lead{color:var(--on-soft);margin-top:18px}
+.perm{border-top:1px solid #ffffff3d}.perm li{display:grid;grid-template-columns:9.2em minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid #ffffff3d}
+.perm b{font-weight:650}.perm span{color:var(--on-soft)}.perm .none b,.perm .none span{color:#ffce4a}
+@media(max-width:420px){.perm li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band deep" id="privacy"><div class="in priv">
+<div><h2>On-device AI, private by design</h2>
+<p class="lead">The NLP models, the OCR engine and the learning all fit in 5 MB and run on the phone. The app has no internet permission, so spending data can’t leave it. It never moves money and never sees the UPI PIN.</p></div>
+<ul class="perm"><li><b>Camera</b><span>To scan QR codes and bills</span></li><li><b>Contacts</b><span>To choose whom to pay</span></li><li><b>Notifications</b><span>For reminders</span></li><li class="none"><b>Internet</b><span>Not asked for</span></li></ul>
+</div></section>
+
+<style>
+.steps{counter-reset:s;display:grid;gap:18px;margin-top:28px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr)}
+.steps li::before{content:counter(s);font:700 1.5rem/1.1 var(--text);color:var(--link)}
+.two{display:grid;gap:52px 80px}@media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plain{display:grid;gap:14px;margin-top:24px}
+</style>
+<section class="band tint" id="install"><div class="in two">
+<div><h2>Install it</h2>
+<ol class="steps"><li><div><b>Download the APK</b> on your phone and open it.</div></li>
+<li><div><b>Allow the install.</b> Android asks this for every app that isn’t from the Play Store.</div></li>
+<li><div><b>Set one budget</b> to begin, for example for eating out.</div></li></ol>
+<p style="margin-top:28px"><a class="btn go" href="https://github.com/shivangjha/tagmypay/raw/main/TagMyPay.apk">Download the APK</a></p>
+<p class="soft" style="margin-top:18px">To update, install the new version over the old one. Your data stays.</p></div>
+<div><h2>Good to know</h2><div class="plain">
+<p><b>Paying shops</b> by QR works with the usual UPI apps.</p>
+<p><b>Paying people:</b> some UPI apps, such as GPay and PhonePe, refuse a payment that another app started. TagMyPay then opens them with the phone number copied, ready to paste.</p>
+<p><b>Bills</b> are a first draft. PDFs work best, and paper slips need a quick check.</p>
+<p>This is a personal project, given as it is. The technical guide is private. <a href="mailto:shivangkumarjha@hotmail.com?subject=Access%20to%20the%20TagMyPay%20guide&amp;body=My%20GitHub%20name%20is%20">Ask me for access</a>, and then <a href="https://github.com/shivangjha/TagIT/blob/main/docs/guide.md">open it on GitHub</a>.</p></div></div>
+</div></section>
+</main>
+<footer>Made by <a href="../index.html">Shivang Kumar</a>. Uses ZXing, Tesseract and PDF.js, all under the Apache License 2.0.</footer>
+<script>
+{
+  // The same arithmetic as in the app: money that is moved changes what is left, but never the budget
+  const el = id => document.getElementById(id), rs = n => '₹' + n.toLocaleString('en-IN');
+  const budget = 1000, before = 240, trips = 2000;
+  let cover = '';
+  const bar = (node, total, parts) => {
+    while (node.children.length < parts.length) node.append(document.createElement('i'));
+    [...node.children].forEach((i, n) => { const [kind, amount] = parts[n] ?? ['', 0]; i.className = kind; i.style.width = `${100 * amount / total}%`; });
+  };
+  const draw = () => {
+    const amount = +el('amt').value, spent = before + amount, over = Math.max(0, spent - budget), left = budget - before;
+    if (!over && cover !== 'ok') cover = '';
+    const given = cover === 'trips' ? over : 0;
+    el('show').value = rs(amount);
+    el('say').textContent = over ? `${rs(over)} over ${rs(budget)}` : `${rs(budget - spent)} left of ${rs(budget)}`; el('say').className = over ? 'bad' : '';
+    bar(el('food'), Math.max(budget, spent), [['m-spent', before], ['m-now', amount - over], ['m-over', over]]);
+    el('note').textContent = over ? `${rs(left)} left. This makes it ${rs(over)} over.` : `${rs(left)} left, ${rs(left - amount)} after this.`;
+    el('tsay').textContent = `${rs(trips - given)} left of ${rs(trips)}`;
+    bar(el('trip'), trips, [['', trips - given], ['m-gave', given]]);
+    const options = over ? [['pay', 'Pay anyway'], ['next', `Take ${rs(over)} from next month`], ['trips', `Take ${rs(over)} from Trips`]] : [['ok', 'Pay with your UPI app']];
+    const buttons = options.map(([key, text]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = text; b.dataset.key = key;
+      if (key === 'ok') b.className = 'one'; else b.setAttribute('aria-pressed', cover === key);
+      b.onclick = () => { cover = key; draw(); el('choose').querySelector(`[data-key=${key}]`)?.focus(); };
+      return b;
+    });
+    el('choose').replaceChildren(...buttons);
+    el('after').textContent = { pay: 'It is paid, and Eating out stays over its budget.', next: `Next month, Eating out begins with ${rs(Math.max(0, budget - over))}.`, trips: `Trips has ${rs(over)} less this month. Eating out still counts as missed.`, ok: 'In the app, your UPI app would open now with the amount filled in.' }[cover] ?? (over ? 'What would you do?' : '');
+  };
+  // Answers that the app itself gives for these words
+  const bought = [['masala dosa', 'Eating out'], ['protien powder', 'Health'], ['petrol', 'Transport'], ['cotton bedsheet', 'Home'], ['dentist', 'Health'], ['flight to goa', 'Trips'], ['usb cable', 'Gadgets'], ['gift for mom', 'Family and gifts']];
+  const pick = n => { [el('typed').textContent, el('cat').textContent] = bought[n]; el('tries').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n)); };
+  bought.forEach(([text], n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = () => pick(n); el('tries').append(b); });
+  pick(0);
+  el('amt').addEventListener('input', () => { cover = ''; draw(); });
+  draw();
+}
+</script>
+</body>
+</html>
