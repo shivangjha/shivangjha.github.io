@@ -4,125 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shivang Kumar</title>
-<meta name="description" content="Shivang Kumar, senior AI engineer in Bangalore. LLM agents, RAG and the distributed backend systems that keep them reliable.">
+<meta name="description" content="Shivang Kumar builds LLM agents and the backend systems around them. Personal projects: TagMyPay, an on-device AI budget tracker, and uniFlow, an API gateway.">
+<meta property="og:title" content="Shivang Kumar">
+<meta property="og:description" content="LLM agents, and the parts around them that make them reliable.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b3a66'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<nav class="top first" aria-label="Main"><b>Shivang Kumar</b><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav class="top first" aria-label="Main"><b>Shivang Kumar</b><a href="#projects">Projects</a><a href="#career">Career</a><a href="#contact">Contact</a></nav>
 
 <main>
 <style>
 @media(max-width:560px){.first{justify-content:space-between;gap:4px 14px}.first b{display:none}}
-.hero{padding:clamp(28px,5vw,64px) max(5vw,20px) clamp(36px,5vw,64px)}
-.hero .in{display:grid;gap:22px}
-@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:end}}
+.hero{padding:clamp(20px,4vw,56px) max(5vw,20px) clamp(44px,6vw,84px)}
+.hero .in{display:grid;gap:34px 72px;align-items:center}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);row-gap:0}.hero .who{align-self:end}.hero .news{align-self:start}.hero .face{grid-area:1/2/3/3}}
+.hero .lead{margin-top:22px}
+.links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:20px;font-weight:600}.links a{padding:8px 0}
+.art{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;color:#10131a;border-radius:10px}
+.art canvas{display:block;width:100%;height:auto}
+@media(prefers-color-scheme:dark){.art{background:#e8ecf1;overflow:hidden}}
+@media(min-width:900px){.news{margin-top:34px}}
+.face{max-width:480px;margin:auto;width:100%}@media(max-width:899px){.face{max-width:340px;margin:0 auto}}
+
+.news{border:1px solid var(--line);border-radius:10px;padding:18px 20px 14px;max-width:34em}
+.news .what{display:grid}
+.news .what>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.news .what>.on{visibility:visible;opacity:1}
+.news b{font-family:var(--display);font-size:1.45rem;line-height:1.25;font-weight:600;display:block}
+.news p{margin-top:6px;color:var(--soft)}
+.news .turn{display:flex;align-items:center;gap:2px;margin:10px 0 0 -10px}
+.turn button{width:32px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--soft)}
+.turn button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line)}
+.turn button[aria-current=true]::before{background:var(--mark)}
+.turn .stop{width:auto;padding:0 10px;margin-left:auto;font:500 .95rem var(--text)}.turn .stop::before{content:none}
 </style>
 <header class="hero"><div class="in">
+<div class="who">
 <h1>Shivang Kumar</h1>
-<div>
-<p class="lead">Senior AI engineer in Bangalore. For 12 years I have built backend systems for fintech and enterprise software. Now I build LLM agents, and the parts around them that make them reliable.</p>
-<p class="row" style="margin-top:22px"><a class="btn" href="Shivang-Kumar-Resume.pdf" download>Download resume</a><a class="btn quiet" href="mailto:shivangkumarjha@hotmail.com">Email me</a></p>
+<p class="lead">I build LLM agents, and the parts around them that make them reliable. In 12 years I have worked mostly on backend systems for fintech and enterprise software. I live in Bangalore.</p>
+<p class="links"><a href="https://www.linkedin.com/in/shivangkrjha">LinkedIn</a><a href="https://github.com/shivangjha">GitHub</a><a href="mailto:shivangkumarjha@hotmail.com">Email</a><a href="Shivang-Kumar-Resume.pdf" download>Resume</a></p>
 </div>
+<button class="art face" type="button" id="face" aria-label="Portrait of Shivang Kumar, drawn with lines. Press it to make the lines move."><canvas></canvas></button>
+<section class="news" id="news" aria-label="Highlights from work"><div class="what" id="what"></div><div class="turn" id="turn"></div></section>
 </div></header>
 
 <style>
-.job{display:grid;gap:14px 56px;padding:clamp(30px,4vw,48px) 0;border-top:1px solid var(--line)}
-@media(min-width:900px){.job{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}}
-.job:first-of-type{margin-top:36px}
-.job .when{color:var(--soft)}
-.job li{padding-left:20px;position:relative;margin-top:11px;max-width:44em}.job li:first-child{margin-top:0}
-.job li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--soft)}
-.ba{display:grid;gap:16px;margin:0 0 26px}
-.ba dt{font-weight:600;margin-bottom:6px}
-.ba dd{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;align-items:center;font-size:1rem;margin-top:4px}
-.ba div>dd span:last-child{display:flex;align-items:center;gap:10px;white-space:nowrap}
-.ba u{display:block;height:14px;background:light-dark(#c3ccd8,#3a4557);border-radius:2px;min-width:4px}.ba .now u{background:var(--mark)}.ba .now{font-weight:650}
-</style>
-<section class="band" id="work"><div class="in">
-<h2>Work</h2>
-<article class="job"><div><h3>Avo Automation</h3><p>Senior Product Engineer, AI platform</p><p class="when">Mar 2026 to now</p></div>
-<div><dl class="ba" id="ba"></dl>
-<ul><li>Own both AI workflows of a test automation platform from end to end: turning a recording into a test plan, and replaying it.</li>
-<li>Designed the first as a tool-calling agent with RAG over pgvector, checked output and up to five rounds of self-correction.</li>
-<li>Built an evaluation set of 30+ recorded sessions, which catches prompt regressions and picks the cheapest model that is good enough.</li>
-<li>Built the multi-tenant backend in Rust, where typed values are encrypted on arrival and the model sees only tokens.</li>
-<li>Chosen as Lead Architecture Steward for standards across teams.</li></ul></div></article>
-<article class="job"><div><h3>Traydstream</h3><p>Senior Software Engineer</p><p class="when">Oct 2023 to Feb 2026</p></div>
-<ul><li>Built a compliance engine from scratch in FastAPI and MongoDB. It runs in about 30 client environments, including tier-1 global banks.</li>
-<li>Made it configuration-driven, so a new data provider needs no core code. Connected 20+ providers, each in days instead of weeks.</li>
-<li>Built a Kafka notification service that cut related production issues by about 60%.</li>
-<li>Replaced batch pipelines with near-real-time MongoDB replication, for collections of up to 20 million records.</li></ul></article>
-<article class="job"><div><h3>Gain Credit</h3><p>Senior Software Engineer II, promoted twice</p><p class="when">May 2018 to Oct 2023</p></div>
-<ul><li>Led the move of several backend services to AWS ECS and Fargate, which cut infrastructure costs by about 30%.</li>
-<li>Designed auto-scaling for Celery workers.</li>
-<li>Built PCI DSS-compliant card workflows, fraud detection and PSD2 features in Django.</li></ul></article>
-<article class="job"><div><h3>Cognizant</h3><p>Associate, Projects</p><p class="when">Jan 2015 to May 2018</p></div>
-<ul><li>Backend modules of a payroll system for a large bank, from design documents to migration.</li></ul></article>
-</div></section>
-
-<style>
 #projects{background:light-dark(#eef3f8,#121a26)}
-.proj{display:grid;gap:30px 64px;margin-top:36px;align-items:center}
-@media(min-width:900px){.proj{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.proj h3{font:600 clamp(1.6rem,3.4vw,2.2rem)/1.1 var(--display);margin-bottom:12px}
-.proj p+p{margin-top:12px}
-.crop{height:clamp(300px,44vw,440px);overflow:hidden;background:#143d33;border-radius:8px;display:flex;gap:18px;justify-content:center;padding:34px 24px 0}
-.crop img{width:min(72%,270px);align-self:flex-start;border-radius:16px 16px 0 0}
-.second{margin-top:clamp(52px,7vw,96px)}.pipe{height:clamp(240px,34vw,360px);background:#1a5c5d;border-radius:8px;overflow:hidden}.pipe svg{width:100%;height:100%;display:block}.pipe path{fill:none;stroke:#9fffe5;stroke-width:5}.pipe circle{fill:#9fffe5}
-@media(min-width:900px){.second{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
-@media(max-width:899px){.second .pipe{order:2}}
+.p{display:grid;gap:30px 72px;align-items:center;margin-top:52px}
+@media(min-width:860px){.p{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.p.flip>:first-child{order:2}}
+.p h3{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.3rem)}
+.p p{margin-top:12px;max-width:34em}
+.p .links{margin-top:14px}
+.say{background:#143d33;color:#fff;border-radius:12px;padding:26px clamp(18px,3vw,32px) 28px}
+.say .q{margin:0;color:#c3dbd3}.say .typed{font-size:clamp(1.5rem,4vw,2rem);font-weight:650;margin-top:4px;min-height:1.6em}
+.say .to{display:flex;align-items:center;gap:12px;margin-top:10px}.say strong{background:#f5b301;color:#14201c;padding:7px 18px;border-radius:20px}
+.say .try{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.say button{min-height:44px;border-radius:22px;border:1.5px solid #ffffff59;background:none;color:#fff;font:500 1rem var(--text);padding:0 15px;cursor:pointer}
+.say button[aria-pressed=true]{background:#fff;color:#143d33;border-color:#fff}
+.pipe{background:#1a5c5d;border-radius:12px;overflow:hidden;aspect-ratio:13/9}.pipe svg{width:100%;height:100%;display:block}.pipe path{fill:none;stroke:#9fffe5;stroke-width:4}.pipe circle{fill:#9fffe5}
 </style>
 <section class="band" id="projects"><div class="in">
 <h2>Personal projects</h2>
-<article class="proj"><div><h3>TagMyPay</h3>
-<p>An AI-powered budget tracker for Android, made for UPI. An on-device NLP model categorises expenses as you type and adapts to your corrections. The app shows what is left in a budget before you pay.</p>
-<p>OCR tuned for receipts reads bills and splits them by item. NLP, OCR and machine learning all run on the phone, in an app of 5 MB without internet permission.</p>
-<p class="row" style="margin-top:22px"><a class="btn" href="tagmypay/index.html">See TagMyPay</a></p></div>
-<div class="crop"><img src="tagmypay/img/start.webp" width="640" height="1308" alt="TagMyPay home screen: money spent this month, buttons to pay, and budgets"></div></article>
-<article class="proj second"><div class="pipe" aria-hidden="true"><svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMid slice" id="pipe"></svg></div><div><h3>uniFlow</h3>
+<article class="p"><div><h3>TagMyPay</h3>
+<p>An AI-powered budget tracker for Android, made for UPI. It shows what is left in a budget before you pay, categorises expenses as you type, and reads bills to split them by item.</p>
+<p>NLP, OCR and machine learning all run on the phone, in an app of 5 MB without internet permission.</p>
+<p class="links"><a href="tagmypay/index.html">See the app</a><a href="https://github.com/shivangjha/tagmypay">GitHub</a><a href="https://github.com/shivangjha/tagmypay/raw/main/TagMyPay.apk">Download the APK</a></p></div>
+<div class="say"><p class="q">What did you buy?</p><p class="typed" id="typed"></p><p class="to" aria-live="polite">This goes to <strong id="cat"></strong></p><div class="try" id="tries"></div></div></article>
+<article class="p flip"><div><h3>uniFlow</h3>
 <p>An API gateway that puts many outside services behind one endpoint. Each has its own login, field names and answers, and uniFlow evens them out.</p>
-<p>Adding a service means writing a configuration, not code. The API documentation, the checks and the saved answers all follow from it.</p>
-<p class="row" style="margin-top:22px"><a class="btn" href="uniflow/index.html">See how it works</a></p></div></article>
+<p>A new service is added in the browser: fill in its configuration, test the call, and publish it without a restart.</p>
+<p class="links"><a href="uniflow/index.html">See how it works</a><a href="https://uniflow-iwwu.onrender.com/guide/overview">Documentation</a></p></div>
+<div class="pipe" aria-hidden="true"><svg viewBox="0 0 520 360" preserveAspectRatio="xMidYMid slice" id="pipe"></svg></div></article>
 </div></section>
 
 <style>
-.sk{display:grid;gap:26px 56px;margin-top:32px}
-@media(min-width:760px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sk p{margin-top:6px;color:var(--soft)}
+.line{margin-top:30px;border-top:1px solid var(--line)}
+.line li{display:grid;gap:0 32px;padding:17px 0;border-bottom:1px solid var(--line)}
+.line b{font-weight:650;font-size:1.12rem}.line span{color:var(--soft)}
+@media(min-width:760px){.line li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;align-items:baseline}}
 </style>
-<section class="band" id="skills"><div class="in">
-<h2>Skills</h2>
-<div class="sk">
-<div><h3>AI systems</h3><p>LLM agents and tool calling, RAG, pgvector, vision-language models, structured output, evaluation with golden datasets, PII guardrails, cost and latency, Langfuse, OpenRouter, OCR and image matching</p></div>
-<div><h3>Backend</h3><p>Python, Rust, FastAPI, Django, Flask, Celery, Kafka, microservices, REST, OAuth2 and JWT</p></div>
-<div><h3>Data</h3><p>PostgreSQL, MongoDB, MySQL, Redis, change data capture</p></div>
-<div><h3>Cloud</h3><p>AWS (ECS, Fargate, S3), Azure, Kubernetes, Docker, CI/CD</p></div>
-</div>
-<p class="soft" style="margin-top:34px">B.E. in Electrical Engineering, University of Burdwan, 2014</p>
+<section class="band" id="career"><div class="in">
+<h2>Career</h2>
+<ul class="line"><li><b>Avo Automation</b><span>Senior Product Engineer, AI platform</span><span>2026 to now</span></li>
+<li><b>Traydstream</b><span>Senior Software Engineer</span><span>2023 to 2026</span></li>
+<li><b>Gain Credit</b><span>Senior Software Engineer II, promoted twice</span><span>2018 to 2023</span></li>
+<li><b>Cognizant</b><span>Associate, Projects</span><span>2015 to 2018</span></li></ul>
+<p style="margin-top:24px;max-width:46em">Mostly Python, and Rust more recently, with FastAPI, Django, MongoDB, PostgreSQL, Kafka and AWS. The details are in <a href="Shivang-Kumar-Resume.pdf" download>my resume</a>.</p>
 </div></section>
 
 <style>
-#contact .in{display:grid;gap:26px}
-.big{font:600 clamp(1.15rem,4.4vw,2.3rem)/1.2 var(--display);overflow-wrap:anywhere}
+.contact a.mail{font:600 clamp(1.25rem,4.6vw,2.4rem) var(--display);overflow-wrap:anywhere}
 </style>
-<section class="band deep" id="contact"><div class="in">
+<section class="band deep contact" id="contact"><div class="in">
 <h2>Contact</h2>
-<p><a class="big" href="mailto:shivangkumarjha@hotmail.com">shivangkumarjha@hotmail.com</a></p>
-<p class="row" style="gap:12px 26px"><a href="https://www.linkedin.com/in/shivangkrjha">LinkedIn</a><a href="https://github.com/shivangjha">GitHub</a><a href="Shivang-Kumar-Resume.pdf" download>Resume (PDF)</a></p>
+<p style="margin-top:18px"><a class="mail" href="mailto:shivangkumarjha@hotmail.com">shivangkumarjha@hotmail.com</a></p>
+<p class="links"><a href="https://www.linkedin.com/in/shivangkrjha">LinkedIn</a><a href="https://github.com/shivangjha">GitHub</a><a href="Shivang-Kumar-Resume.pdf" download>Resume (PDF)</a></p>
+<p style="margin-top:34px;color:var(--on-soft)">Away from the keyboard: singing, music and swimming.</p>
 </div></section>
 </main>
 <footer>Shivang Kumar, Bangalore</footer>
+<script src="portrait.js"></script>
 <script>
 {
-  const el = id => document.getElementById(id);
-  el('pipe').innerHTML = [40, 90, 140, 190, 240, 290, 340].map(y => `<circle cx="60" cy="${y}" r="9"/><path d="M60 ${y} H120 C250 ${y} 220 190 350 190 H540"/>`).join('');
+  const el = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const bars = [
-    ['Writing one test', '2 hours', 100, '15 minutes', 12.5],
-    ['Replaying a 20-step Salesforce suite', '10 minutes', 100, 'under 2 minutes', 20],
-    ['Pass rate of that suite', '60%', 60, '95%', 95]];
-  el('ba').innerHTML = bars.map(b => `<div><dt>${b[0]}</dt><dd><span>Before</span><span><u style="width:${b[2] * .6}%"></u>${b[1]}</span></dd><dd class="now"><span>Now</span><span><u style="width:${b[4] * .6}%"></u>${b[3]}</span></dd></div>`).join('');
+  // --- Portrait -----------------------------------------------------------------------------------------------------
+  const CODES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function portrait(button) {
+    const canvas = button.querySelector('canvas'), pen = canvas.getContext('2d');
+    const tall = PORTRAIT.a, lines = PORTRAIT.r.map(r => Uint8Array.from(r, c => CODES.indexOf(c)));
+    let moving = 0;
+    const draw = (time = 0, force = 0) => {
+      const wide = button.clientWidth, high = wide * tall, sharp = Math.min(3, devicePixelRatio || 1);
+      canvas.width = wide * sharp; canvas.height = high * sharp; pen.scale(sharp, sharp); pen.fillStyle = getComputedStyle(button).color;
+      const gap = high / lines.length;
+      lines.forEach((line, i) => {
+        const n = line.length, dx = wide / (n - 1), middle = (i + .5) * gap;
+        const y = k => middle + Math.sin(k / 15 + i * .22) * gap * .3 + force * gap * 2.4 * Math.sin(k / 9 - time * 9 + i * .11) * Math.sin(k / n * Math.PI);
+        for (let k = 0; k < n; k++) {
+          if (!line[k]) continue;
+          let end = k; while (end < n && line[end]) end++;
+          pen.beginPath(); pen.moveTo((k - 1) * dx, y(k - 1));
+          for (let q = k; q < end; q++) pen.lineTo(q * dx, y(q) - line[q] / 63 * gap * .47);
+          pen.lineTo(end * dx, y(end));
+          for (let q = end - 1; q >= k; q--) pen.lineTo(q * dx, y(q) + line[q] / 63 * gap * .47);
+          pen.fill(); k = end;
+        }
+      });
+    };
+    // Like a string that was plucked: strong at first, then still again
+    const pluck = () => {
+      if (still.matches) return;
+      const mine = ++moving, start = performance.now();
+      const step = now => { if (mine !== moving) return; const t = (now - start) / 1000; if (t > 1.8) { draw(); return; } draw(t, Math.exp(-2.6 * t) * Math.min(1, t * 8)); requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    draw(); button.addEventListener('click', pluck); new ResizeObserver(() => { moving++; draw(); }).observe(button);
+    return pluck;
+  }
+  setTimeout(portrait(el('face')), 500);
+
+  // --- Highlights ----------------------------------------------------------------------------------------------------
+  const news = [
+    ['From 2 hours to 15 minutes', 'Writing one test at Avo Automation, with an agent that turns a recording into a test plan.'],
+    ['From 60% to 95%', 'The pass rate of a Salesforce test suite at Avo Automation. It also takes under 2 minutes, down from 10.'],
+    ['20+ data providers, each in days', 'At Traydstream I built a compliance engine where a new provider needs a configuration, and no new code.'],
+    ['About 60% fewer production issues', 'With notifications at Traydstream, after I built a Kafka service for them.'],
+    ['About 30% lower infrastructure costs', 'At Gain Credit I led the move of several backend services to AWS containers.']];
+  let now = 0, timer = 0, stopped = still.matches;
+  el('what').append(...news.map(([title, text]) => { const d = document.createElement('div'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = title; p.textContent = text; d.append(b, p); return d; }));
+  const show = n => {
+    now = (n + news.length) % news.length;
+    [...el('what').children].forEach((d, i) => { d.className = i === now ? 'on' : ''; });
+    el('turn').querySelectorAll('[data-n]').forEach((b, i) => b.setAttribute('aria-current', i === now));
+  };
+  const run = () => { clearInterval(timer); if (!stopped) timer = setInterval(() => { if (!document.hidden) show(now + 1); }, 6000); stop.textContent = stopped ? 'Play' : 'Pause'; };
+  const stop = document.createElement('button'); stop.type = 'button'; stop.className = 'stop'; stop.onclick = () => { stopped = !stopped; run(); };
+  el('turn').append(...news.map(([title], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.n = i; b.setAttribute('aria-label', title); b.onclick = () => { stopped = true; show(i); run(); }; return b; }), stop);
+  show(0); run();
+
+  // --- TagMyPay: answers that the app itself gives for these words ------------------------------------------------------
+  const bought = [['masala dosa', 'Eating out'], ['petrol', 'Transport'], ['cotton bedsheet', 'Home'], ['dentist', 'Health'], ['flight to goa', 'Trips'], ['gift for mom', 'Family and gifts']];
+  const pick = n => { [el('typed').textContent, el('cat').textContent] = bought[n]; [...el('tries').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n)); };
+  el('tries').append(...bought.map(([text], n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = () => pick(n); return b; }));
+  pick(0);
+
+  el('pipe').innerHTML = [30, 80, 130, 180, 230, 280, 330].map(y => `<circle cx="60" cy="${y}" r="9"/><path d="M60 ${y} H120 C250 ${y} 220 180 350 180 H540"/>`).join('');
 }
 </script>
 </body>
