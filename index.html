@@ -108,6 +108,19 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 .line li{display:grid;gap:0 32px;padding:17px 0;border-bottom:1px solid var(--line)}
 .line b{font-weight:650;font-size:1.12rem}.line span{color:var(--soft)}
 @media(min-width:760px){.line li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 8em;align-items:baseline}.line span:last-child{text-align:right}}
+/* Powerline bars. The icon font holds only the Nerd Font symbols used here. */
+@font-face{font-family:"Nerd Symbols";src:url(fonts/nerd-symbols.woff2) format("woff2");font-display:block}
+.tools{margin-top:52px;font-family:var(--display);font-weight:600;font-size:1.45rem}
+.power{margin-top:18px;display:grid;gap:14px 32px}
+.power div{display:grid;gap:6px 32px;align-items:center}.power dt{color:var(--soft)}
+@media(min-width:760px){.power div{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 8em}.power dd{grid-column:2/4}}
+.power dd{display:flex}
+.power span{--tip:13px;display:flex;align-items:center;gap:9px;height:42px;padding:0 calc(var(--tip) + 9px) 0 calc(var(--tip) + 11px);margin-left:calc(3px - var(--tip));white-space:nowrap;font-weight:500;font-size:clamp(.88rem,3.9vw,1rem);
+clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);background:light-dark(#4a4a4a,#c9c9c9);color:light-dark(#fff,#161616)}
+.power span:first-child{margin-left:0;padding-left:15px;background:light-dark(#161616,#f1f1f1);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}
+.power span:nth-child(3){background:light-dark(#6b6b6b,#a3a3a3)}
+.power i{font:400 1.25em/1 "Nerd Symbols"}
+@media(max-width:430px){.power span{--tip:11px;gap:7px;font-size:clamp(.72rem,3.75vw,.95rem);padding:0 calc(var(--tip) + 6px) 0 calc(var(--tip) + 8px);flex:none}.power span:first-child{padding-left:12px}}
 </style>
 <section class="band" id="career"><div class="in">
 <h2>Career</h2>
@@ -115,7 +128,15 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 <li><b>Traydstream</b><span>Senior Software Engineer</span><span>2023 to 2026</span></li>
 <li><b>Gain Credit</b><span>Senior Software Engineer II, promoted twice</span><span>2018 to 2023</span></li>
 <li><b>Cognizant</b><span>Associate, Projects</span><span>2015 to 2018</span></li></ul>
-<p style="margin-top:24px;max-width:46em">Mostly Python, and Rust more recently, with FastAPI, Django, MongoDB, PostgreSQL, Kafka and AWS. The details are in <a href="Shivang-Kumar-Resume.pdf" download>my resume</a>.</p>
+<h3 class="tools">Tools I work with</h3>
+<dl class="power">
+<div><dt>AI</dt><dd><span><i aria-hidden="true">&#xf06a9;</i>LLM agents</span><span><i aria-hidden="true">&#xf0c7c;</i>RAG</span><span><i aria-hidden="true">&#xf012a;</i>Langfuse</span></dd></div>
+<div><dt>Languages</dt><dd><span><i aria-hidden="true">&#xe73c;</i>Python</span><span><i aria-hidden="true">&#xe7a8;</i>Rust</span><span><i aria-hidden="true">&#xf01bc;</i>SQL</span></dd></div>
+<div><dt>Services</dt><dd><span><i aria-hidden="true">&#xe7d5;</i>FastAPI</span><span><i aria-hidden="true">&#xe71d;</i>Django</span><span><i aria-hidden="true">&#xe72e;</i>Kafka</span></dd></div>
+<div><dt>Data</dt><dd><span><i aria-hidden="true">&#xe7a4;</i>MongoDB</span><span><i aria-hidden="true">&#xe76e;</i>PostgreSQL</span><span><i aria-hidden="true">&#xe76d;</i>Redis</span></dd></div>
+<div><dt>Cloud</dt><dd><span><i aria-hidden="true">&#xe7ad;</i>AWS</span><span><i aria-hidden="true">&#xe7b0;</i>Docker</span><span><i aria-hidden="true">&#xe81d;</i>Kubernetes</span></dd></div>
+</dl>
+<p style="margin-top:24px">Mostly Python, and Rust more recently. The details are in <a href="Shivang-Kumar-Resume.pdf" download>my resume</a>.</p>
 </div></section>
 
 <style>
