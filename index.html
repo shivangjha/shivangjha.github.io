@@ -182,6 +182,7 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
 @media(max-width:430px){.bar span{--tip:11px;gap:6px;font-size:clamp(.68rem,3.55vw,.93rem);padding:0 calc(var(--tip) + 5px) 0 calc(var(--tip) + 7px)}.bar span:first-child{padding-left:11px}}
 /* In the highlights it shows what a result was built with, a bit smaller */
 .news .bar{margin-top:14px}.news .bar span{--tip:9px;height:30px;gap:6px;padding:0 calc(var(--tip) + 7px) 0 calc(var(--tip) + 9px);font-size:clamp(.76rem,3.5vw,.88rem)}.news .bar span:first-child{padding-left:11px}
+@media(max-width:370px){.news .bar span{--tip:7px;gap:4px;font-size:.72rem;padding:0 calc(var(--tip) + 4px) 0 calc(var(--tip) + 6px)}.news .bar span:first-child{padding-left:8px}}
 </style>
 <section class="band" id="career"><div class="in">
 <h2>Career</h2>
@@ -263,7 +264,7 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
   setTimeout(portrait(el('face')), 500);
 
   // --- Highlights ----------------------------------------------------------------------------------------------------
-  const ICONS = { CDP: 'f02af', Python: 'e73c', Rust: 'e7a8', RAG: 'f0c7c', Embeddings: 'f0ec9', FastAPI: 'e7d5', MongoDB: 'e7a4', Kafka: 'e72e', OCR: 'f113a', 'Image matching': 'f0976', AWS: 'e7ad', ECS: 'f048b', Fargate: 'f0163' };
+  const ICONS = { CDP: 'f02af', Python: 'e73c', Rust: 'e7a8', RAG: 'f0c7c', Embeddings: 'f0ec9', FastAPI: 'e7d5', MongoDB: 'e7a4', Django: 'e71d', '3D Secure 2': 'f13d1', 'PCI DSS': 'f0cc8', OCR: 'f113a', 'Image matching': 'f0976', AWS: 'e7ad', ECS: 'f048b', Fargate: 'f0163' };
   const powerline = names => {
     const bar = document.createElement('div'); bar.className = 'bar';
     bar.append(...names.map(name => { const span = document.createElement('span'), icon = document.createElement('i'); icon.ariaHidden = 'true'; icon.textContent = String.fromCodePoint(parseInt(ICONS[name], 16)); span.append(icon, name); return span; }));
@@ -273,8 +274,8 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
     ['An LLM system that turns recorded user actions into test steps', 'It cut the time to create a test from about 2 hours to 15 minutes. I own it end to end at Avo Automation.', ['Rust', 'Python', 'Embeddings']],
     ['Test replay five times faster, with zero vision-model calls', 'On a Salesforce test suite at Avo Automation, by reusing verified results. The pass rate rose from about 60% to 95%.', ['CDP', 'OCR', 'Image matching']],
     ['A compliance engine used by tier-1 global banks', 'I built it from scratch at Traydstream. It connects more than 20 data providers, and adding one went from weeks to days.', ['Python', 'FastAPI', 'MongoDB']],
-    ['Real-time notifications, with about 60% fewer production issues', 'A Kafka service I designed at Traydstream, with retries and idempotent delivery.', ['Python', 'FastAPI', 'Kafka']],
-    ['Cloud costs down by about 30%', 'I led the move of several backend services to AWS containers at Gain Credit.', ['AWS', 'ECS', 'Fargate']]];
+    ['3D Secure 2 payments with Worldpay and Barclays', 'I integrated both at Gain Credit, card pages included, to meet the UK’s Strong Customer Authentication rules.', ['Django', '3D Secure 2', 'PCI DSS']],
+    ['Cloud costs down by about 30%', 'I led the move of more than 10 microservices to AWS containers at Gain Credit.', ['AWS', 'ECS', 'Fargate']]];
   let now = 0, timer = 0, stopped = still.matches;
   el('what').append(...news.map(([title, text, built]) => { const d = document.createElement('div'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = title; p.textContent = text; d.append(b, p, powerline(built)); return d; }));
   const show = n => {
