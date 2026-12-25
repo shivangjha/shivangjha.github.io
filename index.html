@@ -31,7 +31,7 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 /* The whole portrait shows on the first screen, so its size follows the height of the window too */
 .face{max-width:clamp(260px,(100svh/var(--zoom) - 150px)*.72,360px);margin:0 0 0 auto;width:100%}
 @media(max-width:699px){.hero .in{row-gap:20px}.face{max-width:clamp(150px,(100svh - 426px)*.62,240px);margin:0 auto}}
-@media(min-width:900px) and (max-height:700px){.hero{padding-top:8px;padding-bottom:32px}.hero .news{margin-top:20px}.hero .links{margin-top:10px}}
+@media(min-width:900px) and (max-height:700px){.hero{padding-top:8px;padding-bottom:32px}.hero .news{margin-top:20px}.hero .links{margin-top:4px}.hero .news{padding-top:14px;padding-bottom:6px}.hero .news .bar{margin-top:8px}.hero .news .turn{margin-top:2px}.hero .turn button{height:36px}}
 
 .news{border:1px solid var(--line);border-radius:10px;padding:18px 20px 14px;max-width:34em}
 .news .what{display:grid}
@@ -114,12 +114,12 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 </style>
 <section class="band deep" id="ai"><div class="in">
 <h2>AI engineering</h2>
-<p class="lead from">In one of my recent projects, at Avo Automation, I designed an LLM agent that turns a recording of a user working in an enterprise application into draft automation. It reduced about 2&nbsp;hours of scripting to about 15&nbsp;minutes.</p>
+<p class="lead from">In one of my recent projects, at Avo Automation, I designed an LLM agent that turns a recording of a user working in an enterprise application, such as Salesforce or SAP, into a draft test plan. Authoring an automated test now takes about 15&nbsp;minutes, compared with about 2&nbsp;hours of scripting.</p>
 <ul class="how">
 <li><h3>The agent</h3><p>It works from screenshots and UI events, and looks up application rules and similar past work with tool calls and RAG over pgvector. That context roughly halved the corrections it needed.</p></li>
 <li><h3>Validated output</h3><p>Every draft is validated against a schema. The agent corrects its own errors for up to five rounds, supported by deterministic repair.</p></li>
 <li><h3>Evaluation</h3><p>I built a harness that scores prompts and models on more than 30 recorded sessions. It detects regressions, and identifies the cheapest model that meets the quality bar.</p></li>
-<li><h3>Fewer model calls</h3><p>At run time, deterministic methods locate each step, and a vision model is used only as a fallback. Its verified results are cached. On one Salesforce workflow, vision-model calls went from every run to zero.</p></li>
+<li><h3>Fewer model calls</h3><p>When a test runs, deterministic methods locate each step, and a vision model is used only as a fallback. Its verified results are cached. On one Salesforce test suite, vision-model calls went from every run to zero.</p></li>
 <li><h3>Data privacy</h3><p>Typed values are encrypted on arrival, and the model sees only opaque tokens.</p></li>
 </ul></div></section>
 
@@ -149,19 +149,20 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 .line li{display:grid;gap:0 32px;padding:17px 0;border-bottom:1px solid var(--line)}
 .line b{font-weight:650;font-size:1.12rem}.line span{color:var(--soft)}
 @media(min-width:760px){.line li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 8em;align-items:baseline}.line span:last-child{text-align:right}}
-/* Powerline bars. The icon font holds only the Nerd Font symbols used here. */
+/* Powerline bars. All in one shade, as it doesn't rank the skills. The icon font holds only the Nerd Font symbols used here. */
 @font-face{font-family:"Nerd Symbols";src:url(fonts/nerd-symbols.woff2) format("woff2");font-display:block}
 .tools{margin-top:52px;font-family:var(--display);font-weight:600;font-size:1.45rem}
 .power{margin-top:18px;display:grid;gap:14px 32px}
 .power div{display:grid;gap:6px 32px;align-items:center}.power dt{color:var(--soft)}
 @media(min-width:760px){.power div{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 8em}.power dd{grid-column:2/4}}
-.power dd{display:flex}
-.power span{--tip:13px;display:flex;align-items:center;gap:9px;height:42px;padding:0 calc(var(--tip) + 9px) 0 calc(var(--tip) + 11px);margin-left:calc(3px - var(--tip));white-space:nowrap;font-weight:500;font-size:clamp(.88rem,3.9vw,1rem);
-clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);background:light-dark(#4a4a4a,#c9c9c9);color:light-dark(#fff,#161616)}
-.power span:first-child{margin-left:0;padding-left:15px;background:light-dark(#161616,#f1f1f1);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}
-.power span:nth-child(3){background:light-dark(#6b6b6b,#a3a3a3)}
-.power i{font:400 1.25em/1 "Nerd Symbols"}
-@media(max-width:430px){.power span{--tip:11px;gap:7px;font-size:clamp(.72rem,3.75vw,.95rem);padding:0 calc(var(--tip) + 6px) 0 calc(var(--tip) + 8px);flex:none}.power span:first-child{padding-left:12px}}
+.bar{display:flex}
+.bar span{--tip:13px;display:flex;flex:none;align-items:center;gap:9px;height:42px;padding:0 calc(var(--tip) + 9px) 0 calc(var(--tip) + 11px);margin-left:calc(3px - var(--tip));white-space:nowrap;font-weight:500;
+clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);background:light-dark(#dadada,#3d3d3d);color:var(--ink)}
+.bar span:first-child{margin-left:0;padding-left:15px;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}
+.bar i{font:400 1.25em/1 "Nerd Symbols"}
+@media(max-width:430px){.bar span{--tip:11px;gap:6px;font-size:clamp(.68rem,3.55vw,.93rem);padding:0 calc(var(--tip) + 5px) 0 calc(var(--tip) + 7px)}.bar span:first-child{padding-left:11px}}
+/* In the highlights it shows what a result was built with, a bit smaller */
+.news .bar{margin-top:14px}.news .bar span{--tip:9px;height:30px;gap:6px;padding:0 calc(var(--tip) + 7px) 0 calc(var(--tip) + 9px);font-size:clamp(.76rem,3.5vw,.88rem)}.news .bar span:first-child{padding-left:11px}
 </style>
 <section class="band" id="career"><div class="in">
 <h2>Career</h2>
@@ -169,13 +170,14 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
 <li><b>Traydstream</b><span>Senior Software Engineer</span><span>2023 to 2026</span></li>
 <li><b>Gain Credit</b><span>Senior Software Engineer II, promoted twice</span><span>2018 to 2023</span></li>
 <li><b>Cognizant</b><span>Associate, Projects</span><span>2015 to 2018</span></li></ul>
-<h3 class="tools">Technologies</h3>
+<h3 class="tools">Skills</h3>
 <dl class="power">
-<div><dt>AI</dt><dd><span><i aria-hidden="true">&#xf06a9;</i>LLM agents</span><span><i aria-hidden="true">&#xf0c7c;</i>RAG</span><span><i aria-hidden="true">&#xf012a;</i>Langfuse</span></dd></div>
-<div><dt>Languages</dt><dd><span><i aria-hidden="true">&#xe73c;</i>Python</span><span><i aria-hidden="true">&#xe7a8;</i>Rust</span><span><i aria-hidden="true">&#xf01bc;</i>SQL</span></dd></div>
-<div><dt>Services</dt><dd><span><i aria-hidden="true">&#xe7d5;</i>FastAPI</span><span><i aria-hidden="true">&#xe71d;</i>Django</span><span><i aria-hidden="true">&#xe72e;</i>Kafka</span></dd></div>
-<div><dt>Data</dt><dd><span><i aria-hidden="true">&#xe7a4;</i>MongoDB</span><span><i aria-hidden="true">&#xe76e;</i>PostgreSQL</span><span><i aria-hidden="true">&#xe76d;</i>Redis</span></dd></div>
-<div><dt>Cloud</dt><dd><span><i aria-hidden="true">&#xe7ad;</i>AWS</span><span><i aria-hidden="true">&#xe7b0;</i>Docker</span><span><i aria-hidden="true">&#xe81d;</i>Kubernetes</span></dd></div>
+<div><dt>AI</dt><dd class="bar"><span><i aria-hidden="true">&#xf06a9;</i>LLM agents</span><span><i aria-hidden="true">&#xf0c7c;</i>RAG</span><span><i aria-hidden="true">&#xf012a;</i>LLM evaluation</span></dd></div>
+<div><dt>Search and vision</dt><dd class="bar"><span><i aria-hidden="true">&#xf0ec9;</i>Embeddings</span><span><i aria-hidden="true">&#xe76e;</i>pgvector</span><span><i aria-hidden="true">&#xf113a;</i>OCR</span></dd></div>
+<div><dt>Languages</dt><dd class="bar"><span><i aria-hidden="true">&#xe73c;</i>Python</span><span><i aria-hidden="true">&#xe7a8;</i>Rust</span><span><i aria-hidden="true">&#xf01bc;</i>SQL</span></dd></div>
+<div><dt>Services</dt><dd class="bar"><span><i aria-hidden="true">&#xe7d5;</i>FastAPI</span><span><i aria-hidden="true">&#xe71d;</i>Django</span><span><i aria-hidden="true">&#xe72e;</i>Kafka</span></dd></div>
+<div><dt>Data</dt><dd class="bar"><span><i aria-hidden="true">&#xe7a4;</i>MongoDB</span><span><i aria-hidden="true">&#xe76e;</i>PostgreSQL</span><span><i aria-hidden="true">&#xe76d;</i>Redis</span></dd></div>
+<div><dt>Cloud</dt><dd class="bar"><span><i aria-hidden="true">&#xe7ad;</i>AWS</span><span><i aria-hidden="true">&#xe7b0;</i>Docker</span><span><i aria-hidden="true">&#xe81d;</i>Kubernetes</span></dd></div>
 </dl>
 <p style="margin-top:24px">Python is my main language, with Rust more recently. Full details are in <a href="Shivang-Kumar-Resume.pdf" download>my resume</a>.</p>
 </div></section>
@@ -242,14 +244,20 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
   setTimeout(portrait(el('face')), 500);
 
   // --- Highlights ----------------------------------------------------------------------------------------------------
+  const ICONS = { Python: 'e73c', Rust: 'e7a8', RAG: 'f0c7c', Embeddings: 'f0ec9', FastAPI: 'e7d5', MongoDB: 'e7a4', Kafka: 'e72e', OCR: 'f113a', 'Image matching': 'f0976', AWS: 'e7ad', ECS: 'f048b', Fargate: 'f0163' };
+  const powerline = names => {
+    const bar = document.createElement('div'); bar.className = 'bar';
+    bar.append(...names.map(name => { const span = document.createElement('span'), icon = document.createElement('i'); icon.ariaHidden = 'true'; icon.textContent = String.fromCodePoint(parseInt(ICONS[name], 16)); span.append(icon, name); return span; }));
+    return bar;
+  };
   const news = [
-    ['An LLM agent that cuts about 2 hours of scripting to 15 minutes', 'It turns a recorded session in Salesforce or SAP into draft automation. I own it end to end at Avo Automation.'],
-    ['A compliance engine used by tier-1 global banks', 'I built it from scratch at Traydstream. It connects more than 20 data providers, and adding one went from weeks to days.'],
-    ['Five times faster, with zero vision-model calls', 'On a Salesforce workflow at Avo Automation, by reusing verified results. Its success rate rose from about 60% to 95%.'],
-    ['Real-time notifications, with about 60% fewer production issues', 'A Kafka service I designed at Traydstream, with retries and idempotent delivery.'],
-    ['Cloud costs down by about 30%', 'I led the move of several backend services to AWS containers at Gain Credit.']];
+    ['An LLM agent that cuts about 2 hours of scripting to 15 minutes', 'It turns a recorded session in Salesforce or SAP into a draft test plan. I own it end to end at Avo Automation.', ['Python', 'RAG', 'Embeddings']],
+    ['A compliance engine used by tier-1 global banks', 'I built it from scratch at Traydstream. It connects more than 20 data providers, and adding one went from weeks to days.', ['Python', 'FastAPI', 'MongoDB']],
+    ['Five times faster, with zero vision-model calls', 'On a Salesforce test suite at Avo Automation, by reusing verified results. The pass rate rose from about 60% to 95%.', ['Rust', 'OCR', 'Image matching']],
+    ['Real-time notifications, with about 60% fewer production issues', 'A Kafka service I designed at Traydstream, with retries and idempotent delivery.', ['Python', 'FastAPI', 'Kafka']],
+    ['Cloud costs down by about 30%', 'I led the move of several backend services to AWS containers at Gain Credit.', ['AWS', 'ECS', 'Fargate']]];
   let now = 0, timer = 0, stopped = still.matches;
-  el('what').append(...news.map(([title, text]) => { const d = document.createElement('div'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = title; p.textContent = text; d.append(b, p); return d; }));
+  el('what').append(...news.map(([title, text, built]) => { const d = document.createElement('div'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = title; p.textContent = text; d.append(b, p, powerline(built)); return d; }));
   const show = n => {
     now = (n + news.length) % news.length;
     [...el('what').children].forEach((d, i) => { d.className = i === now ? 'on' : ''; });
