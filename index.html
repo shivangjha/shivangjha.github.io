@@ -6,19 +6,19 @@
 <title>Shivang Kumar, AI and Backend Architecture</title>
 <meta name="description" content="Shivang Kumar is a senior engineer in Bangalore. He designs and builds backend systems and LLM agents. Personal projects: TagMyPay, an on-device AI budget tracker, and uniFlow, an API gateway.">
 <meta property="og:title" content="Shivang Kumar, AI and Backend Architecture">
-<meta property="og:description" content="Backend systems for 12 years, and now LLM agents too.">
+<meta property="og:description" content="12 years of backend systems, and LLM agents in production.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b1b1b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css?v=31071604">
 </head>
 <body>
-<nav class="top first" aria-label="Main"><b>Shivang Kumar</b><a href="#projects">Projects</a><a href="#ai">AI engineering</a><a href="#career">Career</a><a href="#contact">Contact</a></nav>
+<nav class="top first" aria-label="Main"><b>Shivang Kumar</b><a href="#projects">Projects</a><a href="#backend">Backend</a><a href="#ai">AI</a><a href="#career">Career</a><a href="#contact">Contact</a></nav>
 
 <main>
 <style>
 @media(max-width:560px){.first{justify-content:space-between;gap:4px 14px}.first b{display:none}}
 .hero{padding:clamp(20px,4vw,56px) max(5vw,20px) clamp(44px,6vw,84px)}
 .hero .in{display:grid;gap:34px 72px;align-items:center}
-@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);row-gap:0}.hero .who{align-self:end}.hero .news{align-self:start}.hero .face{grid-area:1/2/3/3;align-self:end}}
+@media(min-width:700px){.hero .in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);row-gap:0;column-gap:44px}.hero .who{align-self:end}.hero .news{align-self:start}.hero .face{grid-area:1/2/3/3;align-self:end}}
 .role{margin-top:16px;text-wrap:balance;font-weight:650;font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.3}
 .hero .lead{margin-top:12px}
 .links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:20px;font-weight:600}.links a{padding:8px 0}
@@ -26,10 +26,11 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 .art{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;color:#161616;border-radius:10px}
 .art canvas{display:block;width:100%;height:auto}
 @media(prefers-color-scheme:dark){.art{background:#ececec;overflow:hidden}}
-@media(min-width:900px){.news{margin-top:34px}}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:72px}}
+@media(min-width:700px){.news{margin-top:34px}}
 /* The whole portrait shows on the first screen, so its size follows the height of the window too */
-.face{max-width:clamp(300px,(100svh/var(--zoom) - 150px)*.95,480px);margin:auto;width:100%}
-@media(max-width:899px){.hero .in{row-gap:20px}.face{max-width:clamp(160px,(100svh - 426px)*.89,340px);margin:0 auto}}
+.face{max-width:clamp(260px,(100svh/var(--zoom) - 150px)*.72,360px);margin:0 0 0 auto;width:100%}
+@media(max-width:699px){.hero .in{row-gap:20px}.face{max-width:clamp(150px,(100svh - 426px)*.62,240px);margin:0 auto}}
 @media(min-width:900px) and (max-height:700px){.hero{padding-top:8px;padding-bottom:32px}.hero .news{margin-top:20px}.hero .links{margin-top:10px}}
 
 .news{border:1px solid var(--line);border-radius:10px;padding:18px 20px 14px;max-width:34em}
@@ -48,10 +49,10 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 <div class="who">
 <h1>Shivang Kumar</h1>
 <p class="role">Senior Engineer, <span style="display:inline-block">AI and Backend Architecture</span></p>
-<p class="lead">For 12 years I have designed and built backend systems, from payments to compliance engines for banks. Now I also build LLM agents, and what makes them reliable.</p>
+<p class="lead">For 12 years I have designed and built backend systems, from payments to compliance engines for banks. I now also build LLM agents for production use.</p>
 <p class="links"><a href="https://www.linkedin.com/in/shivangkrjha">LinkedIn</a><a href="https://github.com/shivangjha">GitHub</a><a href="mailto:shivangkumarjha@hotmail.com">Email</a><a href="Shivang-Kumar-Resume.pdf" download>Resume</a></p>
 </div>
-<button class="art face" type="button" id="face" aria-label="Portrait of Shivang Kumar, drawn with lines. Press it to make the lines move."><canvas></canvas></button>
+<button class="art face" type="button" id="face" aria-label="Portrait of Shivang Kumar as a line drawing. Press to animate it."><canvas></canvas></button>
 <section class="news" id="news" aria-label="Highlights from work"><div class="what" id="what"></div><div class="turn" id="turn"></div></section>
 </div></header>
 
@@ -76,31 +77,71 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 <p>An AI-powered budget tracker for Android, made for UPI. It shows what is left in a budget before you pay, categorises expenses as you type, and reads bills to split them by item.</p>
 <p>NLP, OCR and machine learning all run on the phone, in an app of 5 MB without internet permission.</p>
 <p class="links"><a href="tagmypay/index.html">See the app</a><a href="https://github.com/shivangjha/tagmypay">GitHub</a><a href="https://github.com/shivangjha/tagmypay/raw/main/TagMyPay.apk">Download the APK</a></p></div>
-<div class="say"><p class="q">What did you buy?</p><p class="typed" id="typed"></p><p class="to" aria-live="polite">This goes to <strong id="cat"></strong></p><div class="try" id="tries"></div></div></article>
+<div class="say"><p class="q">Enter an expense</p><p class="typed" id="typed"></p><p class="to" aria-live="polite">Suggested category <strong id="cat"></strong></p><div class="try" id="tries"></div></div></article>
 <article class="p flip"><div><h3>uniFlow</h3>
-<p>An API gateway that puts many outside services behind one endpoint. Each has its own login, field names and answers, and uniFlow evens them out.</p>
-<p>A new service is added in the browser: fill in its configuration, test the call, and publish it without a restart.</p>
+<p>An API gateway that exposes many third-party services through a single endpoint. It handles the authentication, field mapping and response format of each one.</p>
+<p>New services are configured, tested and published from an admin console, without a restart.</p>
 <p class="links"><a href="uniflow/index.html">See how it works</a><a href="https://uniflow-iwwu.onrender.com/guide/overview">Documentation</a></p></div>
 <div class="pipe" aria-hidden="true"><svg viewBox="0 0 520 360" preserveAspectRatio="xMidYMid slice" id="pipe"></svg></div></article>
 </div></section>
 
 <style>
-.from{margin-top:16px;color:var(--on-soft);max-width:34em}
-.how{margin-top:36px;border-top:1px solid #ffffff2e}
-.how li{display:grid;gap:6px 48px;padding:22px 0;border-bottom:1px solid #ffffff2e}
+.from{margin-top:16px;color:var(--soft);max-width:36em}
+.how{margin-top:36px;border-top:1px solid var(--line)}
+.how li{display:grid;gap:6px 48px;padding:22px 0;border-bottom:1px solid var(--line)}
 @media(min-width:760px){.how li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline}}
 .how h3{font-family:var(--display);font-weight:600;font-size:1.3rem}
-.how p{color:var(--on-soft);max-width:38em}
+.how p{color:var(--soft);max-width:38em}
+.deep .from,.deep .how p{color:var(--on-soft)}.deep .how,.deep .how li{border-color:#ffffff2e}
+/* The diagram runs down on a phone, and across on wider screens */
+.flow{display:grid;justify-items:stretch;margin-top:40px}
+.box{border:1.5px solid var(--ink);border-radius:8px;padding:16px 18px}
+.box b{display:block;font-weight:650;margin-bottom:4px}.box p{color:var(--soft);line-height:1.5}
+.core{background:var(--ink);color:var(--bg)}.core p{color:inherit;opacity:.8}
+.conf{border-color:var(--mark)}.conf b{color:var(--mark)}
+.wire,.rise{position:relative;height:34px;width:1.5px;margin:0 auto;background:var(--ink)}
+.rise{background:var(--mark)}
+.wire::before,.wire::after,.rise::before{content:"";position:absolute;left:50%;border:5px solid transparent;transform:translateX(-50%)}
+.wire::before,.rise::before{top:0;border-top:0;border-bottom:8px solid var(--ink)}.rise::before{border-bottom-color:var(--mark)}
+.wire::after{bottom:0;border-bottom:0;border-top:8px solid var(--ink)}
+@media(max-width:759px){.rise{display:none}.core{border-radius:8px 8px 0 0}.conf{border-top:0;border-radius:0 0 8px 8px}}
+@media(min-width:760px){
+.flow{grid-template-columns:minmax(0,1fr) 72px minmax(0,1.35fr) 72px minmax(0,1fr);align-items:start}
+.flow>.wire{height:1.5px;width:100%;margin:46px 0 0}
+.flow>.wire::before,.flow>.wire::after{left:auto;top:50%;bottom:auto;transform:translateY(-50%);border:5px solid transparent}
+.flow>.wire::before{left:0;border-left:0;border-right:8px solid var(--ink)}
+.flow>.wire::after{right:0;border-right:0;border-left:8px solid var(--ink)}}
 </style>
+<section class="band" id="backend"><div class="in">
+<h2>Backend architecture</h2>
+<p class="lead from">At Traydstream I designed and built a compliance engine from scratch. It gives multiple trade compliance workflows a single entry point to more than 20 data providers, and runs in about 30 client environments, including tier-1 global banks.</p>
+<div class="flow" role="group" aria-label="How the compliance engine is built">
+<div class="box"><b>Clients</b><p>Web application</p><p>Client systems, machine to machine</p></div>
+<div class="wire" aria-hidden="true"></div>
+<div class="mid">
+<div class="box core"><b>Compliance engine</b><p>FastAPI and MongoDB</p></div>
+<div class="rise" aria-hidden="true"></div>
+<div class="box conf"><b>One configuration per provider</b><p>Endpoints</p><p>Authentication</p><p>Request and response mappings</p><p>Database lookups</p></div>
+</div>
+<div class="wire" aria-hidden="true"></div>
+<div class="box"><b>20+ data providers</b><p>Sanctions and AML</p><p>Vessel risk</p><p>Pricing</p><p>Dual-use goods</p></div>
+</div>
+<ul class="how">
+<li><h3>Configuration over code</h3><p>A new provider is defined entirely in configuration, with no change to the core. This reduced the integration effort from weeks to days.</p></li>
+<li><h3>Provider dependencies</h3><p>Results from one provider can be reused or aggregated by others, for both user-driven and machine-to-machine requests.</p></li>
+<li><h3>Event-driven notifications</h3><p>A Kafka service sends transaction status updates to client systems in real time, with retries and idempotent delivery. Production issues with notifications fell by about 60%.</p></li>
+<li><h3>Data replication</h3><p>A service based on MongoDB change streams replaced batch pipelines into client analytics systems, and improved data latency by about 70%. It handles collections of up to about 20 million records.</p></li>
+</ul></div></section>
+
 <section class="band deep" id="ai"><div class="in">
 <h2>AI engineering</h2>
-<p class="lead from">In one of my recent projects, at Avo Automation, I designed an LLM agent that takes a recording of someone using an enterprise app and drafts the automation for it. What took about 2&nbsp;hours of scripting now takes about 15&nbsp;minutes.</p>
+<p class="lead from">In one of my recent projects, at Avo Automation, I designed an LLM agent that turns a recording of a user working in an enterprise application into draft automation. It reduced about 2&nbsp;hours of scripting to about 15&nbsp;minutes.</p>
 <ul class="how">
 <li><h3>The agent</h3><p>It works from screenshots and UI events, and looks up application rules and similar past work with tool calls and RAG over pgvector. That context roughly halved the corrections it needed.</p></li>
-<li><h3>Checked output</h3><p>Every draft is validated against a schema. The agent corrects its own errors for up to five rounds, and code repairs what it can.</p></li>
-<li><h3>Evaluation</h3><p>I built a harness that scores prompts and models on more than 30 recorded sessions. It catches regressions, and finds the cheapest model that meets the quality bar.</p></li>
-<li><h3>Fewer model calls</h3><p>When the automation runs, plain code finds each step, and a vision model is only the fallback. Its verified answers are cached. On one Salesforce workflow, vision-model calls went from every run to zero.</p></li>
-<li><h3>Private data</h3><p>Values that people type are encrypted on arrival. The model sees only opaque tokens.</p></li>
+<li><h3>Validated output</h3><p>Every draft is validated against a schema. The agent corrects its own errors for up to five rounds, supported by deterministic repair.</p></li>
+<li><h3>Evaluation</h3><p>I built a harness that scores prompts and models on more than 30 recorded sessions. It detects regressions, and identifies the cheapest model that meets the quality bar.</p></li>
+<li><h3>Fewer model calls</h3><p>At run time, deterministic methods locate each step, and a vision model is used only as a fallback. Its verified results are cached. On one Salesforce workflow, vision-model calls went from every run to zero.</p></li>
+<li><h3>Data privacy</h3><p>Typed values are encrypted on arrival, and the model sees only opaque tokens.</p></li>
 </ul></div></section>
 
 <style>
@@ -124,11 +165,11 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
 </style>
 <section class="band" id="career"><div class="in">
 <h2>Career</h2>
-<ul class="line"><li><b>Avo Automation</b><span>Senior Product Engineer, AI platform</span><span>2026 to now</span></li>
+<ul class="line"><li><b>Avo Automation</b><span>Senior Product Engineer, AI platform</span><span>2026 to present</span></li>
 <li><b>Traydstream</b><span>Senior Software Engineer</span><span>2023 to 2026</span></li>
 <li><b>Gain Credit</b><span>Senior Software Engineer II, promoted twice</span><span>2018 to 2023</span></li>
 <li><b>Cognizant</b><span>Associate, Projects</span><span>2015 to 2018</span></li></ul>
-<h3 class="tools">Tools I work with</h3>
+<h3 class="tools">Technologies</h3>
 <dl class="power">
 <div><dt>AI</dt><dd><span><i aria-hidden="true">&#xf06a9;</i>LLM agents</span><span><i aria-hidden="true">&#xf0c7c;</i>RAG</span><span><i aria-hidden="true">&#xf012a;</i>Langfuse</span></dd></div>
 <div><dt>Languages</dt><dd><span><i aria-hidden="true">&#xe73c;</i>Python</span><span><i aria-hidden="true">&#xe7a8;</i>Rust</span><span><i aria-hidden="true">&#xf01bc;</i>SQL</span></dd></div>
@@ -136,7 +177,7 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
 <div><dt>Data</dt><dd><span><i aria-hidden="true">&#xe7a4;</i>MongoDB</span><span><i aria-hidden="true">&#xe76e;</i>PostgreSQL</span><span><i aria-hidden="true">&#xe76d;</i>Redis</span></dd></div>
 <div><dt>Cloud</dt><dd><span><i aria-hidden="true">&#xe7ad;</i>AWS</span><span><i aria-hidden="true">&#xe7b0;</i>Docker</span><span><i aria-hidden="true">&#xe81d;</i>Kubernetes</span></dd></div>
 </dl>
-<p style="margin-top:24px">Mostly Python, and Rust more recently. The details are in <a href="Shivang-Kumar-Resume.pdf" download>my resume</a>.</p>
+<p style="margin-top:24px">Python is my main language, with Rust more recently. Full details are in <a href="Shivang-Kumar-Resume.pdf" download>my resume</a>.</p>
 </div></section>
 
 <style>
@@ -146,7 +187,7 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
 <h2>Contact</h2>
 <p style="margin-top:18px"><a class="mail" href="mailto:shivangkumarjha@hotmail.com">shivangkumarjha@hotmail.com</a></p>
 <p class="links"><a href="https://www.linkedin.com/in/shivangkrjha">LinkedIn</a><a href="https://github.com/shivangjha">GitHub</a><a href="Shivang-Kumar-Resume.pdf" download>Resume (PDF)</a></p>
-<p style="margin-top:34px;color:var(--on-soft)">Away from the keyboard: singing, music and swimming.</p>
+<p style="margin-top:34px;color:var(--on-soft)">Interests: singing, music and swimming.</p>
 </div></section>
 </main>
 <footer>Shivang Kumar, Bangalore</footer>
@@ -159,12 +200,21 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
   const CODES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   function portrait(button) {
     const canvas = button.querySelector('canvas'), pen = canvas.getContext('2d');
-    const tall = PORTRAIT.a, lines = PORTRAIT.r.map(r => Uint8Array.from(r, c => CODES.indexOf(c)));
+    const tall = PORTRAIT.a, all = PORTRAIT.r.map(r => Uint8Array.from(r, c => CODES.indexOf(c)));
+    // Lines closer than 3 screen pixels blur into streaks, so a small portrait gets fewer of them
+    const fit = pixels => {
+      const count = Math.min(all.length, Math.round(pixels / 3)), each = all.length / count;
+      if (each === 1) return all;
+      return Array.from({ length: count }, (_, i) => {
+        const at = (i + .5) * each - .5, a = Math.max(0, Math.floor(at)), b = Math.min(all.length - 1, a + 1);
+        return all[a].map((v, k) => v + (all[b][k] - v) * (at - a));
+      });
+    };
     let moving = 0;
     const draw = (time = 0, force = 0) => {
       const wide = button.clientWidth, high = wide * tall, sharp = Math.min(3, devicePixelRatio || 1);
       canvas.width = wide * sharp; canvas.height = high * sharp; pen.scale(sharp, sharp); pen.fillStyle = getComputedStyle(button).color;
-      const gap = high / lines.length;
+      const lines = fit(canvas.height), gap = high / lines.length;
       lines.forEach((line, i) => {
         const n = line.length, dx = wide / (n - 1), middle = (i + .5) * gap;
         const y = k => middle + Math.sin(k / 15 + i * .22) * gap * .3 + force * gap * 2.4 * Math.sin(k / 9 - time * 9 + i * .11) * Math.sin(k / n * Math.PI);
@@ -193,10 +243,10 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
 
   // --- Highlights ----------------------------------------------------------------------------------------------------
   const news = [
-    ['An LLM agent that cuts about 2 hours of scripting to 15 minutes', 'It takes a recording of someone using Salesforce or SAP and drafts the automation. I own it end to end at Avo Automation.'],
+    ['An LLM agent that cuts about 2 hours of scripting to 15 minutes', 'It turns a recorded session in Salesforce or SAP into draft automation. I own it end to end at Avo Automation.'],
     ['A compliance engine used by tier-1 global banks', 'I built it from scratch at Traydstream. It connects more than 20 data providers, and adding one went from weeks to days.'],
-    ['Five times faster, with zero vision-model calls', 'On a Salesforce workflow at Avo Automation, by reusing answers already verified. Its success rate rose from about 60% to 95%.'],
-    ['Real-time notifications, with about 60% fewer production issues', 'A Kafka service I designed at Traydstream, with retries and no duplicate deliveries.'],
+    ['Five times faster, with zero vision-model calls', 'On a Salesforce workflow at Avo Automation, by reusing verified results. Its success rate rose from about 60% to 95%.'],
+    ['Real-time notifications, with about 60% fewer production issues', 'A Kafka service I designed at Traydstream, with retries and idempotent delivery.'],
     ['Cloud costs down by about 30%', 'I led the move of several backend services to AWS containers at Gain Credit.']];
   let now = 0, timer = 0, stopped = still.matches;
   el('what').append(...news.map(([title, text]) => { const d = document.createElement('div'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = title; p.textContent = text; d.append(b, p); return d; }));

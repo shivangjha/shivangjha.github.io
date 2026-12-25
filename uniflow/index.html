@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>uniFlow</title>
-<meta name="description" content="uniFlow is an API gateway by Shivang Kumar that talks to many outside services through one endpoint. A new service is a configuration, not new code.">
+<meta name="description" content="uniFlow is an API gateway by Shivang Kumar that connects many third-party services through one endpoint. New services are added by configuration, not code.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c6364'/%3E%3Cpath d='M5 9h7l5 7h10M5 16h12M5 23h7l5-7' fill='none' stroke='%239fffe5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../site.css?v=31071604">
 <style>
@@ -19,14 +19,15 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 .hero .in{padding:clamp(24px,5vw,72px) 0 clamp(20px,3vw,40px);max-width:1180px;width:calc(100% - 2*max(5vw,20px))}
 .hero h1{max-width:13em;font-size:clamp(2.4rem,6.4vw,4.6rem)}
 .hero .lead{margin-top:20px;color:var(--on-soft)}
+.btn{background:light-dark(#1a5c5d,#8fe3d3);color:light-dark(#fff,#0d3132)}.btn:hover{background:light-dark(#134748,#b4f0e4);color:light-dark(#fff,#0d3132)}
 .btn.mint{background:var(--mint);color:#0d3132}.btn.mint:hover{background:#c5fff1;color:#0d3132}
 .flow{display:block;width:100%;height:clamp(150px,20vw,250px)}
 .flow path{fill:none;stroke:var(--mint);stroke-width:3;vector-effect:non-scaling-stroke;opacity:.85}
 </style>
 <header class="hero deep">
 <nav class="top" aria-label="Main"><b><a href="../index.html">Shivang Kumar</a></b><a href="#how">How it works</a><a href="https://uniflow-iwwu.onrender.com/guide/overview">Documentation</a></nav>
-<div class="in"><h1>One API in front of all the others</h1>
-<p class="lead">Every outside service has its own login, its own field names and its own answers. uniFlow puts them behind a single endpoint. Adding a service means filling in a configuration, not writing code.</p>
+<div class="in"><h1>One endpoint for many third-party APIs</h1>
+<p class="lead">Third-party services differ in authentication, field names and response formats. uniFlow puts them behind a single endpoint, and a new service is added by configuration, not code.</p>
 <p class="row" style="margin-top:28px"><a class="btn mint" href="https://uniflow-iwwu.onrender.com/guide/overview">Read the documentation</a><a class="btn quiet" href="#how">See how it works</a></p></div>
 <svg class="flow" viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true" id="flow"></svg>
 </header>
@@ -47,14 +48,14 @@ pre mark{background:light-dark(#9fffe5,#1f6f63);color:inherit;border-radius:3px;
 .box pre{margin-top:0}
 </style>
 <section class="band" id="how"><div class="in">
-<h2>The request stays the same. The configuration does the rest.</h2>
-<p class="lead soft" style="margin-top:16px">Pick a service. These three are made up, but each signs in the way real ones do.</p>
+<h2>The request stays the same. The configuration handles the differences.</h2>
+<p class="lead soft" style="margin-top:16px">Select a service. These three are examples, each with a different authentication method.</p>
 <div class="try">
 <div class="pick" role="group" aria-label="Service"><button id="p-0" aria-pressed="true">Shipping rates</button><button id="p-1" aria-pressed="false">Address check</button><button id="p-2" aria-pressed="false">Currency rates</button></div>
 <div class="trio">
-<div class="box"><h3>What the client sends</h3><p>Always to <code>POST /api</code></p><pre id="req"></pre></div>
-<div class="box mid"><h3>What the configuration says</h3><p id="cfgt"></p><pre id="cfg"></pre></div>
-<div class="box"><h3>What the service receives</h3><p id="outt" aria-live="polite"></p><pre id="out"></pre></div>
+<div class="box"><h3>Client request</h3><p>Always to <code>POST /api</code></p><pre id="req"></pre></div>
+<div class="box mid"><h3>Configuration</h3><p id="cfgt"></p><pre id="cfg"></pre></div>
+<div class="box"><h3>Request to the service</h3><p id="outt" aria-live="polite"></p><pre id="out"></pre></div>
 </div></div>
 </div></section>
 
@@ -68,11 +69,11 @@ pre mark{background:light-dark(#9fffe5,#1f6f63);color:inherit;border-radius:3px;
 </style>
 <section class="band deep"><div class="in make">
 <div><h2>A new service, live without a restart</h2>
-<p class="lead">Configurations are made in the browser, on uniFlow’s own admin page.</p>
-<ul><li><span>Every variable has its real name and a line that says what it is.</span></li>
-<li><span>A test call shows the real answer, and you tick the fields to keep.</span></li>
-<li><span>Mistakes are shown at the field they belong to, before anything is published.</span></li>
-<li><span>Publishing puts it live at once, and into the API documentation too.</span></li></ul></div>
+<p class="lead">Configurations are created in the browser, in uniFlow’s admin console.</p>
+<ul><li><span>Each field shows the actual variable name and a short description.</span></li>
+<li><span>A test call returns the live response, and you select the fields to keep.</span></li>
+<li><span>Validation errors appear next to the field concerned, before publishing.</span></li>
+<li><span>Publishing takes effect immediately and updates the API documentation.</span></li></ul></div>
 <img src="img/admin.webp" width="800" height="1270" loading="lazy" alt="The admin form: authenticationMethod is ApiKey, sent in the header X-API-Key, and the key is chosen from the saved secrets">
 </div></section>
 
@@ -84,21 +85,21 @@ pre mark{background:light-dark(#9fffe5,#1f6f63);color:inherit;border-radius:3px;
 .why dd{max-width:42em}
 </style>
 <section class="band" id="why"><div class="in">
-<h2>What it takes care of</h2>
+<h2>Capabilities</h2>
 <dl class="why">
-<div><dt>Signing in</dt><dd>API key, name and password, bearer token, OAuth with Base64, HMAC signature, or nothing at all. Tokens are shared until they expire.</dd></div>
-<div><dt>Secrets</dt><dd>Passwords are encrypted in the database, and never shown again. A configuration only holds their names.</dd></div>
-<div><dt>Asking once</dt><dd>The fields that matter identify an item. If the same question comes again, the saved answer is returned and nobody is called.</dd></div>
-<div><dt>One shape for all answers</dt><dd>Fields are mapped in both directions, nested lists included. A JSON Schema checks every answer, and is also what Swagger shows.</dd></div>
-<div><dt>Services that build on each other</dt><dd>One can take its input from another’s saved answer. A parent returns the answers of all its children as one tree.</dd></div>
-<div><dt>Failures</dt><dd>One failed item doesn’t stop the others. Each says what went wrong and what the service answered.</dd></div>
+<div><dt>Authentication</dt><dd>API key, name and password, bearer token, OAuth with Base64, HMAC signature, or none. Tokens are reused until they expire.</dd></div>
+<div><dt>Secrets</dt><dd>Secrets are encrypted in the database and never displayed again. A configuration refers to them by name.</dd></div>
+<div><dt>Caching</dt><dd>Selected fields identify an item. A repeated request returns the stored response without calling the service.</dd></div>
+<div><dt>Mapping and validation</dt><dd>Fields are mapped in both directions, including nested lists. Every response is validated against a JSON Schema, which Swagger also shows.</dd></div>
+<div><dt>Dependent services</dt><dd>A service can take its input from another’s stored response. A parent request returns the responses of all its children as one tree.</dd></div>
+<div><dt>Error handling</dt><dd>A failed item doesn’t affect the others. Each error states the cause and the service’s response.</dd></div>
 </dl></div></section>
 
 <section class="band" style="background:light-dark(#e3f6f2,#0f2625)"><div class="in">
 <h2>Read more</h2>
-<p class="lead" style="margin-top:16px">The documentation has a tutorial with two example services, every field of a configuration, and the mapping explained with pictures.</p>
+<p class="lead" style="margin-top:16px">The documentation has a tutorial with two example services, every field of a configuration, and the mapping explained with diagrams.</p>
 <p class="row" style="margin-top:24px"><a class="btn" href="https://uniflow-iwwu.onrender.com/guide/overview">Read the documentation</a><a class="btn quiet" href="mailto:shivangkumarjha@hotmail.com?subject=uniFlow">Ask about uniFlow</a></p>
-<p class="soft" style="margin-top:22px;max-width:46em">Built with Python, FastAPI, MongoDB and Docker. The code is private, and I’m happy to walk you through it.</p>
+<p class="soft" style="margin-top:22px;max-width:46em">Built with Python, FastAPI, MongoDB and Docker. The source code is private. A walkthrough is available on request.</p>
 </div></section>
 </main>
 <footer>Made by <a href="../index.html">Shivang Kumar</a>.</footer>
@@ -113,9 +114,9 @@ pre mark{background:light-dark(#9fffe5,#1f6f63);color:inherit;border-radius:3px;
 
   // [name, what the client sends, about the sign-in, configuration, what goes out]. ‹ › marks the part to look at.
   const services = [
-    ['shipping_rates', '"weight": 2.5,\n    "to": "Pune"', 'Bearer token, kept until it expires',
+    ['shipping_rates', '"weight": 2.5,\n    "to": "Pune"', 'Bearer token, reused until it expires',
       '"authenticationMethod":\n  ‹"BearerToken"›,\n"cacheConfig": { "enabled": true },\n"json": {\n  "kg": ‹"{weight}"›,\n  "city": ‹"{to}"›\n}',
-      'POST with a token it already had', 'Authorization: ‹Bearer eyJhb…›\n\n{\n  "kg": ‹2.5›,\n  "city": ‹"Pune"›\n}'],
+      'POST with a stored token', 'Authorization: ‹Bearer eyJhb…›\n\n{\n  "kg": ‹2.5›,\n  "city": ‹"Pune"›\n}'],
     ['address_check', '"line": "MG Road 12",\n    "pin": "560001"', 'A fixed key, saved as a secret',
       '"authenticationMethod":\n  ‹"ApiKey"›,\n"header": "X-API-Key",\n"value": ‹"SECRET[ADDRESS_KEY]"›\n\n"params": {\n  "address": ‹"{line}"›,\n  "postcode": ‹"{pin}"›\n}',
       'GET with the key in a header', 'X-API-Key: ‹k7Qe2…›\n\n?address=‹MG Road 12›\n&postcode=‹560001›'],

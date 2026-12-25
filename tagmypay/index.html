@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TagMyPay: AI-powered budget tracker for UPI</title>
 <meta name="description" content="TagMyPay is a free AI-powered budget tracker for Android, made for UPI. On-device NLP, OCR and machine learning categorise expenses and split bills, and show what is left before you pay.">
-<meta property="og:title" content="TagMyPay: see what’s left before you pay">
+<meta property="og:title" content="TagMyPay: know your budget before you pay">
 <meta property="og:description" content="A free AI-powered budget tracker for Android. On-device NLP, OCR and machine learning, in 5 MB.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="../site.css?v=31071604">
@@ -53,7 +53,7 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 <header class="hero">
 <nav class="top" aria-label="Main"><b><a href="#top"><img src="icon.svg" alt="">TagMyPay</a></b><a href="#ai">What it does</a><a href="#privacy">Privacy</a><a href="#install">Install</a></nav>
 <div class="in" id="top">
-<div><h1>See what’s left before you pay</h1>
+<div><h1>Know your budget before you pay</h1>
 <p class="lead">TagMyPay is an AI-powered budget tracker for Android, made for UPI. It uses on-device NLP, OCR and machine learning to categorise expenses and split bills, in an app of 5 MB.</p>
 <p class="row"><a class="btn go" href="https://github.com/shivangjha/tagmypay/raw/main/TagMyPay.apk">Download the APK</a><a class="btn quiet" href="#ai">See what it does</a></p>
 <small>Free, for Android 8 or later. No account, no ads.</small></div>
@@ -92,17 +92,17 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 </style>
 <section class="band" id="ai"><div class="in duo">
 <div><h2>Expenses categorised as you type</h2>
-<p class="lead">An NLP model reads what you bought and suggests the category. It copes with spelling mistakes and with words it hasn’t seen before.</p>
+<p class="lead">An NLP model reads what you bought and suggests the category. It handles spelling mistakes and unfamiliar words.</p>
 <ul class="facts"><li><b>Adapts to you</b><span>A second model learns from your own payments. Two corrections are enough to change a suggestion, or one for a category you made.</span></li>
 <li><b>No cloud API</b><span>Both models run on the phone, so suggestions appear while you type and work offline.</span></li></ul></div>
-<section class="guess" aria-label="Try the suggestions"><p>What did you buy?</p><div class="typed" id="typed"></div><div class="answer" aria-live="polite"><span>This goes to</span><strong id="cat"></strong></div>
-<div class="try" id="tries"><p>These are the app’s real answers. Try one:</p></div></section>
+<section class="guess" aria-label="Try the suggestions"><p>Enter an expense</p><div class="typed" id="typed"></div><div class="answer" aria-live="polite"><span>Suggested category</span><strong id="cat"></strong></div>
+<div class="try" id="tries"><p>Actual results from the app. Try one:</p></div></section>
 </div></section>
 
 <section class="band tint"><div class="in duo flip">
 <div><h2>Bills read and split by item</h2>
 <p class="lead">OCR tuned for receipts reads a photo of the bill, and PDFs are read directly. TagMyPay finds the items and their prices, and suggests a category for each.</p>
-<ul class="facts"><li><b>One payment, several budgets</b><span>On a supermarket bill, the bedsheet counts in Home and the onions in Groceries.</span></li>
+<ul class="facts"><li><b>One payment, several budgets</b><span>On a supermarket bill, a bedsheet can count towards Home and vegetables towards Groceries.</span></li>
 <li><b>You confirm it</b><span>The result is a draft that you can check and change before saving.</span></li></ul></div>
 <img class="phone" src="img/bill.webp" width="640" height="1308" loading="lazy" alt="Six items read from a bill, each with its price and category">
 </div></section>
@@ -123,14 +123,14 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 @media(min-width:680px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1040px){.more{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .more dt{font-weight:650;font-size:1.13rem}.more dd{color:var(--soft);margin-top:4px}
 </style>
-<section class="band tint"><div class="in"><h2>Also in it</h2>
+<section class="band tint"><div class="in"><h2>Other features</h2>
 <dl class="more">
 <div><dt>Refunds</dt><dd>Full or partial, for a whole payment or one item of it.</dd></div>
-<div><dt>Your month</dt><dd>Begin it on salary day, or any day up to the 28th.</dd></div>
+<div><dt>Budget month</dt><dd>Starts on your salary day, or any day up to the 28th.</dd></div>
 <div><dt>Search</dt><dd>Find any payment, person or single item on a bill.</dd></div>
 <div><dt>App lock</dt><dd>With your phone’s fingerprint, face or PIN.</dd></div>
-<div><dt>Backup and export</dt><dd>One file to restore everything, and a spreadsheet for your own sums.</dd></div>
-<div><dt>Reminders</dt><dd>A nudge to save the amount after shopping in another app.</dd></div>
+<div><dt>Backup and export</dt><dd>One file to restore everything, and a spreadsheet for your own analysis.</dd></div>
+<div><dt>Reminders</dt><dd>A prompt to record the amount after shopping in another app.</dd></div>
 </dl></div></section>
 
 <style>
@@ -144,7 +144,7 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 <section class="band deep" id="privacy"><div class="in priv">
 <div><h2>On-device AI, private by design</h2>
 <p class="lead">The NLP models, the OCR engine and the learning all fit in 5 MB and run on the phone. The app has no internet permission, so spending data can’t leave it. It never moves money and never sees the UPI PIN.</p></div>
-<ul class="perm"><li><b>Camera</b><span>To scan QR codes and bills</span></li><li><b>Contacts</b><span>To choose whom to pay</span></li><li><b>Notifications</b><span>For reminders</span></li><li class="none"><b>Internet</b><span>Not asked for</span></li></ul>
+<ul class="perm"><li><b>Camera</b><span>To scan QR codes and bills</span></li><li><b>Contacts</b><span>To choose whom to pay</span></li><li><b>Notifications</b><span>For reminders</span></li><li class="none"><b>Internet</b><span>Not requested</span></li></ul>
 </div></section>
 
 <style>
@@ -161,11 +161,11 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 <li><div><b>Set one budget</b> to begin, for example for eating out.</div></li></ol>
 <p style="margin-top:28px"><a class="btn go" href="https://github.com/shivangjha/tagmypay/raw/main/TagMyPay.apk">Download the APK</a></p>
 <p class="soft" style="margin-top:18px">To update, install the new version over the old one. Your data stays.</p></div>
-<div><h2>Good to know</h2><div class="plain">
-<p><b>Paying shops</b> by QR works with the usual UPI apps.</p>
+<div><h2>Limitations</h2><div class="plain">
+<p><b>Paying shops:</b> QR payments work with the common UPI apps.</p>
 <p><b>Paying people:</b> some UPI apps, such as GPay and PhonePe, refuse a payment that another app started. TagMyPay then opens them with the phone number copied, ready to paste.</p>
-<p><b>Bills</b> are a first draft. PDFs work best, and paper slips need a quick check.</p>
-<p>This is a personal project, given as it is. The technical guide is private. <a href="mailto:shivangkumarjha@hotmail.com?subject=Access%20to%20the%20TagMyPay%20guide&amp;body=My%20GitHub%20name%20is%20">Ask me for access</a>, and then <a href="https://github.com/shivangjha/TagIT/blob/main/docs/guide.md">open it on GitHub</a>.</p></div></div>
+<p><b>Bills:</b> PDFs are read most accurately. Photos of printed receipts may need corrections.</p>
+<p>This is a personal project, provided as is. The technical guide is private. <a href="mailto:shivangkumarjha@hotmail.com?subject=Access%20to%20the%20TagMyPay%20guide&amp;body=My%20GitHub%20name%20is%20">Ask me for access</a>, and then <a href="https://github.com/shivangjha/TagIT/blob/main/docs/guide.md">open it on GitHub</a>.</p></div></div>
 </div></section>
 </main>
 <footer>Made by <a href="../index.html">Shivang Kumar</a>. Uses ZXing, Tesseract and PDF.js, all under the Apache License 2.0.</footer>
@@ -198,7 +198,7 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
       return b;
     });
     el('choose').replaceChildren(...buttons);
-    el('after').textContent = { pay: 'It is paid, and Eating out stays over its budget.', next: `Next month, Eating out begins with ${rs(Math.max(0, budget - over))}.`, trips: `Trips has ${rs(over)} less this month. Eating out still counts as missed.`, ok: 'In the app, your UPI app would open now with the amount filled in.' }[cover] ?? (over ? 'What would you do?' : '');
+    el('after').textContent = { pay: 'Paid. Eating out stays over its budget.', next: `Next month, Eating out begins with ${rs(Math.max(0, budget - over))}.`, trips: `Trips has ${rs(over)} less this month. Eating out still counts as missed.`, ok: 'In the app, your UPI app would open now with the amount filled in.' }[cover] ?? (over ? 'What would you do?' : '');
   };
   // Answers that the app itself gives for these words
   const bought = [['masala dosa', 'Eating out'], ['protien powder', 'Health'], ['petrol', 'Transport'], ['cotton bedsheet', 'Home'], ['dentist', 'Health'], ['flight to goa', 'Trips'], ['usb cable', 'Gadgets'], ['gift for mom', 'Family and gifts']];
