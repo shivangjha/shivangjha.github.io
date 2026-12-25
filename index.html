@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="site.css?v=31071604">
 </head>
 <body>
-<nav class="top first" aria-label="Main"><b>Shivang Kumar</b><a href="#projects">Projects</a><a href="#backend">Backend</a><a href="#ai">AI</a><a href="#career">Career</a><a href="#contact">Contact</a></nav>
+<nav class="top first" aria-label="Main"><b>Shivang Kumar</b><a href="#projects">Projects</a><a href="#ai">AI</a><a href="#backend">Backend</a><a href="#career">Career</a><a href="#contact">Contact</a></nav>
 
 <main>
 <style>
@@ -57,7 +57,7 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 </div></header>
 
 <style>
-#projects{background:var(--pale)}
+#projects,#career{background:var(--pale)}
 .p{display:grid;gap:30px 72px;align-items:center;margin-top:52px}
 @media(min-width:860px){.p{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.p.flip>:first-child{order:2}}
 .p h3{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3vw,2rem)}
@@ -112,6 +112,17 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 .flow>.wire::before{left:0;border-left:0;border-right:8px solid var(--ink)}
 .flow>.wire::after{right:0;border-right:0;border-left:8px solid var(--ink)}}
 </style>
+<section class="band deep" id="ai"><div class="in">
+<h2>AI engineering</h2>
+<p class="lead from">In one of my recent projects, at Avo Automation, I designed an LLM agent that turns a recording of a user working in an enterprise application into draft automation. It reduced about 2&nbsp;hours of scripting to about 15&nbsp;minutes.</p>
+<ul class="how">
+<li><h3>The agent</h3><p>It works from screenshots and UI events, and looks up application rules and similar past work with tool calls and RAG over pgvector. That context roughly halved the corrections it needed.</p></li>
+<li><h3>Validated output</h3><p>Every draft is validated against a schema. The agent corrects its own errors for up to five rounds, supported by deterministic repair.</p></li>
+<li><h3>Evaluation</h3><p>I built a harness that scores prompts and models on more than 30 recorded sessions. It detects regressions, and identifies the cheapest model that meets the quality bar.</p></li>
+<li><h3>Fewer model calls</h3><p>At run time, deterministic methods locate each step, and a vision model is used only as a fallback. Its verified results are cached. On one Salesforce workflow, vision-model calls went from every run to zero.</p></li>
+<li><h3>Data privacy</h3><p>Typed values are encrypted on arrival, and the model sees only opaque tokens.</p></li>
+</ul></div></section>
+
 <section class="band" id="backend"><div class="in">
 <h2>Backend architecture</h2>
 <p class="lead from">At Traydstream I designed and built a compliance engine from scratch. It gives multiple trade compliance workflows a single entry point to more than 20 data providers, and runs in about 30 client environments, including tier-1 global banks.</p>
@@ -131,17 +142,6 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 <li><h3>Provider dependencies</h3><p>Results from one provider can be reused or aggregated by others, for both user-driven and machine-to-machine requests.</p></li>
 <li><h3>Event-driven notifications</h3><p>A Kafka service sends transaction status updates to client systems in real time, with retries and idempotent delivery. Production issues with notifications fell by about 60%.</p></li>
 <li><h3>Data replication</h3><p>A service based on MongoDB change streams replaced batch pipelines into client analytics systems, and improved data latency by about 70%. It handles collections of up to about 20 million records.</p></li>
-</ul></div></section>
-
-<section class="band deep" id="ai"><div class="in">
-<h2>AI engineering</h2>
-<p class="lead from">In one of my recent projects, at Avo Automation, I designed an LLM agent that turns a recording of a user working in an enterprise application into draft automation. It reduced about 2&nbsp;hours of scripting to about 15&nbsp;minutes.</p>
-<ul class="how">
-<li><h3>The agent</h3><p>It works from screenshots and UI events, and looks up application rules and similar past work with tool calls and RAG over pgvector. That context roughly halved the corrections it needed.</p></li>
-<li><h3>Validated output</h3><p>Every draft is validated against a schema. The agent corrects its own errors for up to five rounds, supported by deterministic repair.</p></li>
-<li><h3>Evaluation</h3><p>I built a harness that scores prompts and models on more than 30 recorded sessions. It detects regressions, and identifies the cheapest model that meets the quality bar.</p></li>
-<li><h3>Fewer model calls</h3><p>At run time, deterministic methods locate each step, and a vision model is used only as a fallback. Its verified results are cached. On one Salesforce workflow, vision-model calls went from every run to zero.</p></li>
-<li><h3>Data privacy</h3><p>Typed values are encrypted on arrival, and the model sees only opaque tokens.</p></li>
 </ul></div></section>
 
 <style>
