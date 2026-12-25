@@ -19,7 +19,7 @@ img{max-width:100%;height:auto;display:block}
 .band{padding:clamp(52px,8vw,108px) max(5vw,20px)}
 .in{max-width:1180px;margin:auto}
 .deep{background:var(--deep);color:var(--on)}.deep a{color:#fff}
-.top{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:14px max(5vw,20px);font-size:1rem}
+.top{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:14px max(5vw,20px,50% - 590px);font-size:1rem}
 .top b{margin-right:auto;font-weight:650}.top a{color:inherit;text-decoration:none;padding:10px 0}.top a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--ink);color:var(--bg);font:600 1rem var(--text);text-decoration:none;border:0;cursor:pointer}
 .btn:hover{background:var(--link);color:var(--bg)}
@@ -27,5 +27,7 @@ img{max-width:100%;height:auto;display:block}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .lead{font-size:clamp(1.15rem,2.3vw,1.45rem);line-height:1.45;max-width:36em;text-wrap:pretty}
 .soft{color:var(--soft)}
-footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);font-size:.95rem;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,20px,50% - 590px);font-size:.95rem;color:var(--soft)}
+/* Large monitors: everything grows together, so it doesn't become a small island */
+@media(min-width:1700px){body{zoom:1.22}}@media(min-width:2400px){body{zoom:1.5}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
