@@ -93,6 +93,18 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 .how h3{font-family:var(--display);font-weight:600;font-size:1.3rem}
 .how p{color:var(--soft);max-width:38em}
 .deep .from,.deep .how p{color:var(--on-soft)}.deep .how,.deep .how li{border-color:#ffffff2e}
+/* Four stages, one after the other: down on a phone, across on wider screens */
+.stages{display:grid;gap:30px;margin-top:40px}
+.stages li{position:relative;border:1px solid #ffffff59;border-radius:8px;padding:16px 18px}
+.stages b{display:block;font-weight:650;margin-bottom:4px}.stages p{color:var(--on-soft);line-height:1.5}
+.stages li+li::before{content:"";position:absolute;left:50%;top:-31px;height:29px;width:1.5px;background:#fff}
+.stages li+li::after{content:"";position:absolute;left:50%;top:-9px;margin-left:-4.25px;border:5px solid transparent;border-bottom:0;border-top:8px solid #fff}
+@media(min-width:1000px){.stages{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.stages li+li::before{left:-37px;top:30px;height:1.5px;width:35px}
+.stages li+li::after{left:-9px;top:25.75px;margin:0;border:5px solid transparent;border-right:0;border-left:8px solid #fff}}
+.how .rungs{margin:8px 0 10px;counter-reset:rung;color:var(--on)}
+.how .rungs li{display:flex;gap:12px;padding:3px 0;border:0;counter-increment:rung}
+.how .rungs li::before{content:counter(rung);color:var(--on-soft);min-width:.8em}
 /* The diagram runs down on a phone, and across on wider screens */
 .flow{display:grid;justify-items:stretch;margin:22px 0 12px;grid-column:1/-1}
 .box{border:1.5px solid var(--ink);border-radius:8px;padding:16px 18px}
@@ -114,13 +126,20 @@ main a:hover{color:var(--mark)}.deep a:hover{color:#ff9a9f}
 </style>
 <section class="band deep" id="ai"><div class="in">
 <h2>AI engineering</h2>
-<p class="lead from">In one of my recent projects, at Avo Automation, I designed an LLM agent that turns a recording of a user working in an enterprise application, such as Salesforce or SAP, into a draft test plan. Authoring an automated test now takes about 15&nbsp;minutes, compared with about 2&nbsp;hours of scripting.</p>
+<p class="lead from">At Avo Automation I own the core AI workflows of a test automation platform. It records a user’s actions in an enterprise application, such as Salesforce or SAP, turns them into test steps, and replays them. Creating a test now takes about 15&nbsp;minutes, compared with about 2&nbsp;hours by hand.</p>
+<ol class="stages">
+<li><b>Record</b><p>The user’s actions are captured as screenshots and UI events.</p></li>
+<li><b>Segment</b><p>Embeddings and change-point detection find where one action ends and the next begins.</p></li>
+<li><b>Extract</b><p>An LLM agent writes the test steps. It looks up application rules and similar past work with tool calls and RAG.</p></li>
+<li><b>Replay</b><p>A sidecar service runs the steps in a real browser, through CDP or Playwright.</p></li>
+</ol>
 <ul class="how">
-<li><h3>The agent</h3><p>It works from screenshots and UI events, and looks up application rules and similar past work with tool calls and RAG over pgvector. That context roughly halved the corrections it needed.</p></li>
-<li><h3>Validated output</h3><p>Every draft is validated against a schema. The agent corrects its own errors for up to five rounds, supported by deterministic repair.</p></li>
-<li><h3>Evaluation</h3><p>I built a harness that scores prompts and models on more than 30 recorded sessions. It detects regressions, and identifies the cheapest model that meets the quality bar.</p></li>
-<li><h3>Fewer model calls</h3><p>When a test runs, deterministic methods locate each step, and a vision model is used only as a fallback. Its verified results are cached. On one Salesforce test suite, vision-model calls went from every run to zero.</p></li>
-<li><h3>Data privacy</h3><p>Typed values are encrypted on arrival, and the model sees only opaque tokens.</p></li>
+<li><h3>Validated output</h3><p>Every draft is validated against a schema. The agent corrects its own errors for up to five rounds, supported by deterministic repair. The retrieved context roughly halved the corrections it needed.</p></li>
+<li><h3>Reliable replay</h3><div><p>To locate an element, replay tries the most deterministic method first:</p>
+<ol class="rungs"><li>Cached result</li><li>DOM and accessibility tree</li><li>OCR and image matching</li><li>Vision model, as the last resort</li></ol>
+<p>On one Salesforce test suite, this made runs five times faster and took vision-model calls from every run to zero.</p></div></li>
+<li><h3>Evaluation</h3><p>A Python harness scores prompts and models on more than 30 recorded sessions. It detects regressions, and identifies the cheapest model that meets the quality bar.</p></li>
+<li><h3>Backend and privacy</h3><p>A multi-tenant Rust service orchestrates the workflows. Typed values are encrypted on arrival, and the model sees only opaque tokens.</p></li>
 </ul></div></section>
 
 <section class="band" id="backend"><div class="in">
@@ -244,16 +263,16 @@ clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip))
   setTimeout(portrait(el('face')), 500);
 
   // --- Highlights ----------------------------------------------------------------------------------------------------
-  const ICONS = { Python: 'e73c', Rust: 'e7a8', RAG: 'f0c7c', Embeddings: 'f0ec9', FastAPI: 'e7d5', MongoDB: 'e7a4', Kafka: 'e72e', OCR: 'f113a', 'Image matching': 'f0976', AWS: 'e7ad', ECS: 'f048b', Fargate: 'f0163' };
+  const ICONS = { CDP: 'f02af', Python: 'e73c', Rust: 'e7a8', RAG: 'f0c7c', Embeddings: 'f0ec9', FastAPI: 'e7d5', MongoDB: 'e7a4', Kafka: 'e72e', OCR: 'f113a', 'Image matching': 'f0976', AWS: 'e7ad', ECS: 'f048b', Fargate: 'f0163' };
   const powerline = names => {
     const bar = document.createElement('div'); bar.className = 'bar';
     bar.append(...names.map(name => { const span = document.createElement('span'), icon = document.createElement('i'); icon.ariaHidden = 'true'; icon.textContent = String.fromCodePoint(parseInt(ICONS[name], 16)); span.append(icon, name); return span; }));
     return bar;
   };
   const news = [
-    ['An LLM agent that cuts about 2 hours of scripting to 15 minutes', 'It turns a recorded session in Salesforce or SAP into a draft test plan. I own it end to end at Avo Automation.', ['Python', 'RAG', 'Embeddings']],
+    ['An LLM system that turns recorded user actions into test steps', 'It cut the time to create a test from about 2 hours to 15 minutes. I own it end to end at Avo Automation.', ['Rust', 'Python', 'Embeddings']],
+    ['Test replay five times faster, with zero vision-model calls', 'On a Salesforce test suite at Avo Automation, by reusing verified results. The pass rate rose from about 60% to 95%.', ['CDP', 'OCR', 'Image matching']],
     ['A compliance engine used by tier-1 global banks', 'I built it from scratch at Traydstream. It connects more than 20 data providers, and adding one went from weeks to days.', ['Python', 'FastAPI', 'MongoDB']],
-    ['Five times faster, with zero vision-model calls', 'On a Salesforce test suite at Avo Automation, by reusing verified results. The pass rate rose from about 60% to 95%.', ['Rust', 'OCR', 'Image matching']],
     ['Real-time notifications, with about 60% fewer production issues', 'A Kafka service I designed at Traydstream, with retries and idempotent delivery.', ['Python', 'FastAPI', 'Kafka']],
     ['Cloud costs down by about 30%', 'I led the move of several backend services to AWS containers at Gain Credit.', ['AWS', 'ECS', 'Fargate']]];
   let now = 0, timer = 0, stopped = still.matches;
