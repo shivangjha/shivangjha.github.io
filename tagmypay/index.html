@@ -108,10 +108,24 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 </div></section>
 
 <style>
+.ways{display:grid;gap:40px 56px;margin-top:0}@media(min-width:900px){.ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ways h2{font-size:clamp(1.5rem,2.3vw,1.9rem)}.ways p{color:var(--soft);margin-top:14px;font-size:1.13rem}
+.fine{display:grid;gap:8px;color:var(--soft);font-size:.96rem;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="pay"><div class="in ways">
+<div><h2>Pay from any app, with your budget in view</h2>
+<p>Choose UPI in a shopping, recharge or travel app, and pick TagMyPay from the list.* The amount is already filled in. Choose a category, finish in your UPI app, and the expense is recorded.</p></div>
+<div><h2>Open your apps from here</h2>
+<p>Start a food order, a cab or your shopping from TagMyPay, and pay by UPI, card or wallet. The amount goes into your budget when you return.</p></div>
+<div><h2>Pay shops and people</h2>
+<p>Scan a QR code** or choose a contact. TagMyPay checks the budget, then hands over to your UPI app.</p></div>
+</div></section>
+
+<style>
 .pairs{display:grid;gap:48px 80px}@media(min-width:860px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pairs .lead{margin-top:18px}
 </style>
-<section class="band"><div class="in pairs">
+<section class="band tint"><div class="in pairs">
 <div><h2>A budget check before the payment</h2>
 <p class="lead">Most trackers record a payment afterwards. Here you start it in TagMyPay, see what it does to the budget, and finish it in your own UPI app. If it goes over, pay anyway, take it from next month, or let another category cover it.</p></div>
 <div><h2>Reports month by month</h2>
@@ -123,10 +137,12 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 @media(min-width:680px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1040px){.more{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .more dt{font-weight:650;font-size:1.13rem}.more dd{color:var(--soft);margin-top:4px}
 </style>
-<section class="band tint"><div class="in"><h2>Other features</h2>
+<section class="band"><div class="in"><h2>Other features</h2>
 <dl class="more">
 <div><dt>Refunds</dt><dd>Full or partial, for a whole payment or one item of it.</dd></div>
 <div><dt>Budget month</dt><dd>Starts on your salary day, or any day up to the 28th.</dd></div>
+<div><dt>Payment history</dt><dd>By day, or by shop or person, with each category’s share of the month.</dd></div>
+<div><dt>Long bills</dt><dd>Up to 5 pictures or PDFs read at once.</dd></div>
 <div><dt>Search</dt><dd>Find any payment, person or single item on a bill.</dd></div>
 <div><dt>App lock</dt><dd>With your phone’s fingerprint, face or PIN.</dd></div>
 <div><dt>Backup and export</dt><dd>One file to restore everything, and a spreadsheet for your own analysis.</dd></div>
@@ -162,10 +178,12 @@ h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.03em}
 <p style="margin-top:28px"><a class="btn go" href="https://github.com/shivangjha/tagmypay/raw/main/TagMyPay.apk">Download the APK</a></p>
 <p class="soft" style="margin-top:18px">To update, install the new version over the old one. Your data stays.</p></div>
 <div><h2>Limitations</h2><div class="plain">
-<p><b>Paying shops:</b> QR payments work with the common UPI apps.</p>
-<p><b>Paying people:</b> some UPI apps, such as GPay and PhonePe, refuse a payment that another app started. TagMyPay then opens them with the phone number copied, ready to paste.</p>
 <p><b>Bills:</b> PDFs are read most accurately. Photos of printed receipts may need corrections.</p>
 <p>This is a personal project, provided as is. The technical guide is private. <a href="mailto:shivangkumarjha@hotmail.com?subject=Access%20to%20the%20TagMyPay%20guide&amp;body=My%20GitHub%20name%20is%20">Ask me for access</a>, and then <a href="https://github.com/shivangjha/TagIT/blob/main/docs/guide.md">open it on GitHub</a>.</p></div></div>
+</div><div class="in fine">
+<p>* Shown where the app lists all installed UPI apps.</p>
+<p>** Under <a href="https://www.npci.org.in/uploads/UPI_Consolidated_Circular_f9c023a0ef.pdf">NPCI’s UPI rules</a>, payment apps refuse some payments that another app opens, such as those to people or unverified shops. TagMyPay then shows how to finish the payment.</p>
+<p>TagMyPay is not a UPI app and is not affiliated with NPCI. Payments are made in your own UPI app.</p>
 </div></section>
 </main>
 <footer>Made by <a href="../index.html">Shivang Kumar</a>. Uses ZXing, Tesseract and PDF.js, all under the Apache License 2.0.</footer>
